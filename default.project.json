@@ -1,0 +1,18 @@
+{
+  "name": "HydraLuau",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Hydra": {
+        "$path": "src/Hydra"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "HydraDemo": {
+          "$path": "demo.client.luau"
+        }
+      }
+    }
+  }
+}
