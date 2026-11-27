@@ -1,8 +1,8 @@
 # HydraLuau
 
-![Estimated port progress](https://img.shields.io/badge/Hydra_port-43%25-orange)
+![Estimated port progress](https://img.shields.io/badge/Hydra_port-46%25-orange)
 
-**Estimated Hydra port progress: 43%.** See [scope and calculation](PROGRESS.md). This is a provisional subsystem estimate, not a measured symbol or behavioral equivalence score.
+**Estimated Hydra port progress: 46%.** See [scope and calculation](PROGRESS.md). This is a provisional subsystem estimate, not a measured symbol or behavioral equivalence score.
 
 Roblox-native 2D compatibility layer based on HydraLegacy's reconstructed resource and animation formats. It is not a direct C++ engine port.
 
@@ -36,6 +36,10 @@ Added Menu Redux expression and restricted event execution, component lifecycle 
 ## Pass 4
 
 Conditional Menu Redux scripts, short-circuit expressions, state transitions, timer dispatch, animation text overrides, nested effect identity and particle tails. Added `.clang-format` for the C++ exporter and `stylua.toml` for Luau (clang-format does not format Luau). See [RobloxPirates setup](https://github.com/mlnitoon2/RobloxPirates/blob/main/SETUP.md) for complete game import instructions.
+
+## Pass 5
+
+One shared PreRender animation scheduler, automatic cleanup on parent destruction, cached atlas lookups and immutable cells, cached composition hierarchy and draw order. Formatting uses StyLua 2.5.0 and clang-format. See [Roblox performance guidance](https://create.roblox.com/docs/performance-optimization/improve).
 
 ## Current limitations
 
