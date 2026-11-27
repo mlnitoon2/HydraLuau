@@ -1,8 +1,8 @@
 # HydraLuau
 
-![Estimated port progress](https://img.shields.io/badge/Hydra_port-47%25-orange)
+![Estimated port progress](https://img.shields.io/badge/Hydra_port-52%25-orange)
 
-**Estimated Hydra port progress: 47%.** See [scope and calculation](PROGRESS.md). This is a provisional subsystem estimate, not a measured symbol or behavioral equivalence score.
+**Estimated Hydra port progress: 52%.** See [scope and calculation](PROGRESS.md). This is a provisional subsystem estimate, not a measured symbol or behavioral equivalence score.
 
 Roblox-native 2D compatibility layer based on HydraLegacy's reconstructed resource and animation formats. It is not a direct C++ engine port.
 
@@ -44,6 +44,10 @@ One shared PreRender animation scheduler, automatic cleanup on parent destructio
 ## Pass 6
 
 Pooled particle sprites to reduce GUI allocation churn, active sound volume/mute controls, descriptive service names and logical whitespace enforced by the formatting workflow. Roblox Studio runtime remains unverified.
+
+## Pass 7
+
+Original Menu Redux template interpolation (including component:GetVar forms), preflight property evaluation, dynamic sprite registration, atlas-aware nine-slice rendering, component sizing/tint/rotation, and bounded numeric for loops. Original menu event execution remains a subset of Lua; native game functions require explicit bindings. Studio parity is still unverified.
 
 ## Current limitations
 

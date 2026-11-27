@@ -16,6 +16,9 @@ jobs:
         run: |
           find src tests -name '*.luau' -print0 | xargs -0 -n1 /tmp/luau-build/luau-compile --binary >/dev/null
           /tmp/luau-build/luau tests/core.luau
+          sed 's@require(script.Parent.Expression)@require("../src/Hydra/Expression")@' src/Hydra/MenuScript.luau > tests/_MenuScriptCLI.luau
+          /tmp/luau-build/luau tests/menu_script.luau
+          rm tests/_MenuScriptCLI.luau
       - name: Validate Rojo build
         run: |
           cargo install rojo --locked

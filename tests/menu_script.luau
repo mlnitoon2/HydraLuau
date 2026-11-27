@@ -1,0 +1,26 @@
+local MenuScript = require("./_MenuScriptCLI")
+local env = { sum = 0, call = function(a,b) return a+b end }
+local unsupported = MenuScript.run([[
+    -- comment
+    for i = 0, 4, 1 do
+        if i == 2 then
+            sum = sum + call(
+                i,
+                10
+            )
+        elseif i > 2 then
+            sum = sum + i
+        end
+    end
+    --[[ comment
+    sum = 999
+    ]]
+    sum = sum + 1; sum = sum + 1
+]], env)
+assert(#unsupported == 0, table.concat(unsupported,", "))
+assert(env.sum == 21)
+local skipped = MenuScript.run("while true do\nsum = 999\nend", env)
+assert(#skipped==1 and env.sum==21)
+local bounded = MenuScript.run("for i = 1, 10000 do\nsum = 0\nend", env)
+assert(#bounded>0 and env.sum==21)
+print("Menu scripting tests passed")

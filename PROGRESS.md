@@ -1,3 +1,3 @@
-# Estimated Hydra port progress: 47%
+# Estimated Hydra port progress: 52%
 
-Implementation estimate, not tested behavior parity. Pass 6 improves particle allocation, active audio controls and code organization. Full original scripting, rendering and platform compatibility remain incomplete.
+Engineering estimate, not verified behavior parity. Pass 7 advances menu templating, property updates, original nine-slice rendering and numeric loops; complex original game bindings, animation/audio/particles, and platform compatibility remain incomplete.
