@@ -269,7 +269,10 @@ function MenuScript.run(source, environment)
         local nodes = parsedScripts[source]
         if not nodes then
             nodes = parse(statements(source))
-            if parsedCount >= 1024 then table.clear(parsedScripts); parsedCount = 0 end
+            if parsedCount >= 1024 then
+                table.clear(parsedScripts)
+                parsedCount = 0
+            end
             parsedScripts[source] = nodes
             parsedCount += 1
         end
