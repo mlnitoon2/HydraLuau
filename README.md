@@ -1,8 +1,8 @@
 # HydraLuau
 
-![Estimated port progress](https://img.shields.io/badge/Hydra_port-46%25-orange)
+![Estimated port progress](https://img.shields.io/badge/Hydra_port-47%25-orange)
 
-**Estimated Hydra port progress: 46%.** See [scope and calculation](PROGRESS.md). This is a provisional subsystem estimate, not a measured symbol or behavioral equivalence score.
+**Estimated Hydra port progress: 47%.** See [scope and calculation](PROGRESS.md). This is a provisional subsystem estimate, not a measured symbol or behavioral equivalence score.
 
 Roblox-native 2D compatibility layer based on HydraLegacy's reconstructed resource and animation formats. It is not a direct C++ engine port.
 
@@ -40,6 +40,10 @@ Conditional Menu Redux scripts, short-circuit expressions, state transitions, ti
 ## Pass 5
 
 One shared PreRender animation scheduler, automatic cleanup on parent destruction, cached atlas lookups and immutable cells, cached composition hierarchy and draw order. Formatting uses StyLua 2.5.0 and clang-format. See [Roblox performance guidance](https://create.roblox.com/docs/performance-optimization/improve).
+
+## Pass 6
+
+Pooled particle sprites to reduce GUI allocation churn, active sound volume/mute controls, descriptive service names and logical whitespace enforced by the formatting workflow. Roblox Studio runtime remains unverified.
 
 ## Current limitations
 

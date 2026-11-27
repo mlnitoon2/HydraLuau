@@ -13,21 +13,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Normalize Roblox service names and spacing
+        run: python tools/roblox_style.py --fix
       - uses: JohnnyMorganz/stylua-action@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           version: 2.5.0
-          args: --syntax Luau --verify src tests
+          args: --syntax Luau --verify src tests demo.client.luau
       - name: Format C++ exporter
         run: |
           clang-format --version
           find tools/exporter -type f \( -name '*.cpp' -o -name '*.h' \) -print0 | xargs -0 -r clang-format -i
+      - name: Check service names
+        run: python tools/roblox_style.py
       - name: Commit formatting only
         run: |
           git diff --check
           if git diff --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src tests tools/exporter
+          git add src tests tools/exporter demo.client.luau
           git commit -m "style: format HydraLuau source"
           git push origin HEAD:main
