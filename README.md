@@ -1,8 +1,8 @@
 # HydraLuau
 
-![Estimated port progress](https://img.shields.io/badge/Hydra_port-56%25-orange)
+![Estimated port progress](https://img.shields.io/badge/Hydra_port-59%25-orange)
 
-**Estimated Hydra port progress: 56%.** See [scope and calculation](PROGRESS.md). This is a provisional subsystem estimate, not a measured symbol or behavioral equivalence score.
+**Estimated Hydra port progress: 59%.** See [scope and calculation](PROGRESS.md). This is a provisional subsystem estimate, not a measured symbol or behavioral equivalence score.
 
 Roblox-native 2D compatibility layer based on HydraLegacy's reconstructed resource and animation formats. It is not a direct C++ engine port.
 
@@ -48,6 +48,10 @@ Pooled particle sprites to reduce GUI allocation churn, active sound volume/mute
 ## Pass 7
 
 Original Menu Redux template interpolation (including component:GetVar forms), preflight property evaluation, dynamic sprite registration, atlas-aware nine-slice rendering, component sizing/tint/rotation, and bounded numeric for loops. Original menu event execution remains a subset of Lua; native game functions require explicit bindings. Studio parity is still unverified.
+
+## Pass 9
+
+Cached expression compilation and parsed menu scripts (bounded caches), indexed stored-script dispatch, typed engine message envelopes, dynamic tick subscriptions, lifecycle hide/show, absolute component coordinates, and corrected variable conversion. These support the original Raft Pirates HUD event bridge.
 
 ## Pass 8
 

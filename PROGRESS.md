@@ -1,3 +1,3 @@
-# Estimated Hydra port progress: 56%
+# Estimated Hydra port progress: 59%
 
-Engineering estimate, not runtime parity. Pass 8 implements menu lifecycle, ticking, template instantiation and dependent layout. Remaining original engine message APIs, effects, and runtime fidelity remain incomplete.
+Implementation estimate, not Studio-verified parity. Pass 9 advances original Menu Redux message dispatch, compiled script performance, component coordinates and lifecycle. Renderer and legacy platform fidelity remain incomplete.

@@ -71,11 +71,11 @@ local function lex(s)
     return tokens
 end
 
-function Expression.evaluate(source, env)
-    if type(source) ~= "string" then
-        return source
-    end
-    local ok, result = pcall(function()
+local cache = {}
+local cacheSize = 0
+local MAX_CACHE_SIZE = 2048
+
+local function compile(source)
         local tokens = lex(source)
         local at = 1
         local function peek()
@@ -105,20 +105,20 @@ function Expression.evaluate(source, env)
         local function primary()
             if take("not") then
                 local e = parse(7)
-                return function()
-                    return not e()
+                return function(environment)
+                    return not e(environment)
                 end
             end
             if take("-") then
                 local e = parse(7)
-                return function()
-                    return -e()
+                return function(environment)
+                    return -e(environment)
                 end
             end
             if take("#") then
                 local e = parse(7)
-                return function()
-                    return #e()
+                return function(environment)
+                    return #e(environment)
                 end
             end
             local node
@@ -130,12 +130,12 @@ function Expression.evaluate(source, env)
                 at += 1
                 if token[1] == "literal" then
                     local v = token[2]
-                    node = function()
+                    node = function(environment)
                         return v
                     end
                 elseif token[1] == "name" then
                     local name = token[2]
-                    node = function()
+                    node = function(environment)
                         if name == "true" then
                             return true
                         elseif name == "false" then
@@ -143,7 +143,7 @@ function Expression.evaluate(source, env)
                         elseif name == "nil" then
                             return nil
                         end
-                        return env[name]
+                        return environment[name]
                     end
                 else
                     error("expected expression")
@@ -154,15 +154,15 @@ function Expression.evaluate(source, env)
                 if take("[") then
                     local key = parse(0)
                     need("]")
-                    node = function()
-                        return previous()[key()]
+                    node = function(environment)
+                        return previous(environment)[key(environment)]
                     end
                 elseif take(".") then
                     local key = tokens[at]
                     assert(key[1] == "name")
                     at += 1
-                    node = function()
-                        return previous()[key[2]]
+                    node = function(environment)
+                        return previous(environment)[key[2]]
                     end
                 elseif take(":") then
                     local method = tokens[at]
@@ -170,21 +170,21 @@ function Expression.evaluate(source, env)
                     at += 1
                     need("(")
                     local a = args()
-                    node = function()
-                        local owner = previous()
+                    node = function(environment)
+                        local owner = previous(environment)
                         local values = table.create(#a)
                         for i, e in ipairs(a) do
-                            values[i] = e()
+                            values[i] = e(environment)
                         end
                         return owner[method[2]](owner, table.unpack(values, 1, #a))
                     end
                 elseif take("(") then
                     local a = args()
-                    node = function()
-                        local fn = previous()
+                    node = function(environment)
+                        local fn = previous(environment)
                         local values = table.create(#a)
                         for i, e in ipairs(a) do
-                            values[i] = e()
+                            values[i] = e(environment)
                         end
                         return fn(table.unpack(values, 1, #a))
                     end
@@ -205,11 +205,11 @@ function Expression.evaluate(source, env)
                 at += 1
                 local left = node
                 local right = parse((op == ".." or op == "^") and p - 1 or p)
-                node = function()
-                    local a = left()
+                node = function(environment)
+                    local a = left(environment)
                     if op == "and" then
                         if a then
-                            return right()
+                            return right(environment)
                         else
                             return a
                         end
@@ -218,10 +218,10 @@ function Expression.evaluate(source, env)
                         if a then
                             return a
                         else
-                            return right()
+                            return right(environment)
                         end
                     end
-                    local b = right()
+                    local b = right(environment)
                     if op == "+" then
                         return a + b
                     elseif op == "-" then
@@ -255,11 +255,22 @@ function Expression.evaluate(source, env)
         end
         local node = parse(0)
         assert(tokens[at][1] == "eof", "trailing expression")
-        return node()
-    end)
-    if ok then
-        return result
+    return node
+end
+
+function Expression.evaluate(source, environment)
+    if type(source) ~= "string" then return source end
+    local compiled = cache[source]
+    if not compiled then
+        local success, result = pcall(compile, source)
+        if not success then return nil, result end
+        if cacheSize >= MAX_CACHE_SIZE then table.clear(cache); cacheSize = 0 end
+        compiled = result
+        cache[source] = compiled
+        cacheSize += 1
     end
+    local success, result = pcall(compiled, environment or {})
+    if success then return result end
     return nil, result
 end
 return Expression

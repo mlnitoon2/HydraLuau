@@ -36,3 +36,8 @@ print("Menu scripting tests passed")
 local splitCondition = { value = 0 }
 assert(#MenuScript.run("if true\nthen\nvalue = 7\nend", splitCondition) == 0)
 assert(splitCondition.value == 7)
+
+local first = { value = 0 }
+local second = { value = 10 }
+assert(#MenuScript.run("value = value + 1", first) == 0 and first.value == 1)
+assert(#MenuScript.run("value = value + 1", second) == 0 and second.value == 11)
