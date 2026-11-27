@@ -1,6 +1,6 @@
 local MenuScript = require("./_MenuScriptCLI")
 local env = { sum = 0, call = function(a,b) return a+b end }
-local unsupported = MenuScript.run([[
+local unsupported = MenuScript.run([=[
     -- comment
     for i = 0, 4, 1 do
         if i == 2 then
@@ -16,7 +16,7 @@ local unsupported = MenuScript.run([[
     sum = 999
     ]]
     sum = sum + 1; sum = sum + 1
-]], env)
+]=], env)
 assert(#unsupported == 0, table.concat(unsupported,", "))
 assert(env.sum == 21)
 local skipped = MenuScript.run("while true do\nsum = 999\nend", env)
