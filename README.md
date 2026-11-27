@@ -1,8 +1,8 @@
 # HydraLuau
 
-![Estimated port progress](https://img.shields.io/badge/Hydra_port-36%25-orange)
+![Estimated port progress](https://img.shields.io/badge/Hydra_port-43%25-orange)
 
-**Estimated Hydra port progress: 36%.** See [scope and calculation](PROGRESS.md). This is a provisional subsystem estimate, not a measured symbol or behavioral equivalence score.
+**Estimated Hydra port progress: 43%.** See [scope and calculation](PROGRESS.md). This is a provisional subsystem estimate, not a measured symbol or behavioral equivalence score.
 
 Roblox-native 2D compatibility layer based on HydraLegacy's reconstructed resource and animation formats. It is not a direct C++ engine port.
 
@@ -33,6 +33,10 @@ Compact Rev1.5 keyframe tracks, independent property interpolation, nested compo
 
 Added Menu Redux expression and restricted event execution, component lifecycle hooks, bitmap-font glyph layout, nine-slice panels, CRC32 localization, queued messaging, TMX tilemap rendering, and animation-bound particle and audio effects. The new GitHub Actions validation workflow compiles Luau, runs core tests and builds the Rojo project. Original game functions still need explicit Luau bindings; arbitrary original Lua scripts are not executed.
 
+## Pass 4
+
+Conditional Menu Redux scripts, short-circuit expressions, state transitions, timer dispatch, animation text overrides, nested effect identity and particle tails. Added `.clang-format` for the C++ exporter and `stylua.toml` for Luau (clang-format does not format Luau). See [RobloxPirates setup](https://github.com/mlnitoon2/RobloxPirates/blob/main/SETUP.md) for complete game import instructions.
+
 ## Current limitations
 
-Static Menu Redux properties, simple anchors, template defaults, sprite/text/touch and AE elements are supported; complex relative layout, full dynamic scripts, original font parity and event APIs remain incomplete. AE playback supports sampled nested transforms and atlas crops, but GUI rotation cannot reproduce arbitrary affine shear; AE text layers and full particle/sound behavior are incomplete; initial automatic effect dispatch is implemented; PVR staging is supported via the optional HydraLegacy hydra_tool decoder. Large compositions may need chunking. This port has not been validated in Roblox Studio or compiled against the latest HydraLegacy. No original game media is included.
+Static Menu Redux properties, simple anchors, template defaults, sprite/text/touch and AE elements are supported; complex relative layout, full dynamic scripts, original font parity and event APIs remain incomplete. AE playback supports sampled nested transforms and atlas crops, but GUI rotation cannot reproduce arbitrary affine shear; AE text overrides exist, but original text layers and full particle/sound behavior are incomplete; initial automatic effect dispatch is implemented; PVR staging is supported via the optional HydraLegacy hydra_tool decoder. Large compositions may need chunking. This port has not been validated in Roblox Studio or compiled against the latest HydraLegacy. No original game media is included.

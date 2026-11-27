@@ -1,15 +1,15 @@
-# Estimated Hydra port progress: 36%
+# Estimated Hydra port progress: 43%
 
-This is weighted implementation scope, not verified original behavior, native symbol coverage, or test pass rate.
+Weighted implementation scope, not binary or tested behavior parity.
 
 | Area | Weight | Estimated coverage |
 |---|---:|---:|
 | 2D graphics / camera / input | 20 | 45% |
-| Resources / formats / offline pipeline | 15 | 70% |
-| AE compositions and effects | 20 | 40% |
-| Menu Redux and scripting | 20 | 25% |
-| Audio and particles | 10 | 20% |
-| Messaging, state, utility and platform services | 10 | 15% |
+| Resources / formats / offline pipeline | 15 | 75% |
+| AE compositions and effects | 20 | 50% |
+| Menu Redux and scripting | 20 | 35% |
+| Audio and particles | 10 | 25% |
+| Messaging, state, utility and platform services | 10 | 30% |
 | Legacy network and storage | 5 | 0% |
 
-Weighted estimate: 36%. Pass 3 adds a restricted expression/event evaluator, bitmap fonts, nine-slices, localization, message bus, animation effects and automated checks. Full event language, native game APIs, complex layout, rendering parity and platform behavior are still incomplete. Studio integration has not been tested.
+Weighted estimate: 42.75%, rounded to 43%. Studio behavior, full Lua control flow, original text rendering, particle parity and native platform compatibility remain incomplete.
