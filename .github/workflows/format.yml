@@ -2,7 +2,7 @@ name: Format authored code
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/format.yml']
+    paths: ['.github/workflows/format.yml', 'src/**', 'tests/**', 'demo.client.luau', 'tools/exporter/**']
   workflow_dispatch:
 permissions:
   contents: write
