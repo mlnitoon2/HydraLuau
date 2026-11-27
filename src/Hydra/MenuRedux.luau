@@ -208,6 +208,7 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
         frame.Name = name
         frame.BackgroundTransparency = 1
         frame.Parent = parent
+        frame.ZIndex = math.max(1, (actions.zOffset or 0) + 1)
         context.elements[key] = frame
         local elementObject = { vars = {} }
         frameByObject[elementObject] = frame
@@ -252,6 +253,10 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
                 end
             end
         end
+        function elementObject:root()
+            return context
+        end
+
         function elementObject:GetReceiver()
             return self
         end
@@ -392,7 +397,7 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
                     height,
                     cell and (cell.oh or cell.h) or 0
                 )
-                local priority = 100 - math.clamp(tonumber(orientation.priority) or 0, -50, 50)
+                local priority = (actions.zOffset or 0) + 100 - math.clamp(tonumber(orientation.priority) or 0, -50, 50) - math.clamp(tonumber(componentOrientation.priority) or 0, -10, 10)
                 local sprite
                 local slice
 
@@ -645,7 +650,7 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
                 button.Text = ""
                 button.BackgroundTransparency = 1
                 button.Size = UDim2.fromScale(1, 1)
-                button.ZIndex = 100 - math.clamp(tonumber(orientation.priority) or 0, -50, 50) + 1
+                button.ZIndex = (actions.zOffset or 0) + 100 - math.clamp(tonumber(orientation.priority) or 0, -50, 50) + 12
                 button.Parent = frame
                 local action = actions[key] or actions[name]
                 local hasEvent = false
@@ -819,6 +824,10 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
         self.dirty = false
     end
     context:solve()
+    function context:GetElement(name)
+        return self.elementObjects[name]
+    end
+
     function context:GetComponent(elementPath, componentName)
         local group = self.components[elementPath]
         return group and group[componentName]
@@ -853,6 +862,10 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
                 soundEngine:play(path)
             end,
             lua_sys = {
+                screenWidth = function() return width end,
+                screenHeight = function() return height end,
+                deviceScaleX = function() return 1 end,
+                deviceScaleY = function() return 1 end,
                 MenuTextComponent_TEXT_LEFT_ALIGNED = 0,
                 MenuTextComponent_TEXT_HCENTER_ALIGNED = 1,
                 MenuTextComponent_TEXT_RIGHT_ALIGNED = 2,
@@ -1034,6 +1047,11 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
         tickConnection = FrameScheduler.connect(function(deltaTime)
             if destroyed or not container.Visible then
                 return
+            end
+            local ancestor = container.Parent
+            while ancestor and ancestor:IsA("GuiObject") do
+                if not ancestor.Visible then return end
+                ancestor = ancestor.Parent
             end
             for _, entry in table.clone(tickEntries) do
                 local frame = frameByObject[entry.element]

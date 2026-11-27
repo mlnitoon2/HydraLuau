@@ -41,3 +41,6 @@ local first = { value = 0 }
 local second = { value = 10 }
 assert(#MenuScript.run("value = value + 1", first) == 0 and first.value == 1)
 assert(#MenuScript.run("value = value + 1", second) == 0 and second.value == 11)
+
+local multipleEnvs = { value = 6 }
+assert(#MenuScript.run("value = value + 1", multipleEnvs) == 0 and multipleEnvs.value == 7)
