@@ -32,3 +32,7 @@ assert(#skipped == 1 and env.sum == 21)
 local bounded = MenuScript.run("for i = 1, 10000 do\nsum = 0\nend", env)
 assert(#bounded > 0 and env.sum == 21)
 print("Menu scripting tests passed")
+
+local splitCondition = { value = 0 }
+assert(#MenuScript.run("if true\nthen\nvalue = 7\nend", splitCondition) == 0)
+assert(splitCondition.value == 7)
