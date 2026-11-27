@@ -31,7 +31,7 @@ Compact Rev1.5 keyframe tracks, independent property interpolation, nested compo
 
 ## Pass 3
 
-Added Menu Redux expression and restricted event execution, component lifecycle hooks, bitmap-font glyph layout, nine-slice panels, CRC32 localization, queued messaging, and animation-bound particle and audio effects. The new GitHub Actions validation workflow compiles Luau, runs core tests and builds the Rojo project. Original game functions still need explicit Luau bindings; arbitrary original Lua scripts are not executed.
+Added Menu Redux expression and restricted event execution, component lifecycle hooks, bitmap-font glyph layout, nine-slice panels, CRC32 localization, queued messaging, TMX tilemap rendering, and animation-bound particle and audio effects. The new GitHub Actions validation workflow compiles Luau, runs core tests and builds the Rojo project. Original game functions still need explicit Luau bindings; arbitrary original Lua scripts are not executed.
 
 ## Current limitations
 

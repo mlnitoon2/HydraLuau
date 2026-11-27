@@ -12,5 +12,6 @@ return {
     NineSlice = require(script.NineSlice),
     Localization = require(script.Localization),
     MessageBus = require(script.MessageBus),
+    TileMap = require(script.TileMap),
     Signal = require(script.Signal),
 }

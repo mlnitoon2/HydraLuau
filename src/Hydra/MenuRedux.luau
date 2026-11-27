@@ -6,6 +6,7 @@ local MenuScript=require(script.Parent.MenuScript)
 local BitmapFont=require(script.Parent.BitmapFont)
 local NineSlice=require(script.Parent.NineSlice)
 local Localization=require(script.Parent.Localization)
+local MessageBus=require(script.Parent.MessageBus)
 local MenuRedux={}
 local function child(n,tag)
     for _,c in ipairs(n.children or {}) do if c.tag==tag then return c end end
@@ -39,6 +40,7 @@ function MenuRedux.mount(root,resources,definition,actions,width,height)
     actions=actions or {}
     local context={elements={},components={},animations={},unresolved={},elementObjects={},subscriptions={}}
     local pending={}
+    context.bus=actions.bus or MessageBus.new()
     local localization=Localization.new((resources.data.localization or {}).en)
     local layout={}
     local dimensions={}
@@ -70,12 +72,12 @@ function MenuRedux.mount(root,resources,definition,actions,width,height)
         local elementObject={vars={}}
         context.elementObjects[key]=elementObject
         local merged={children=children}
-        local position,orientation,size=attr(child(merged,"position")),attr(child(merged,"orientation")),attr(child(merged,"size"))
+        local position,orientation,size=table.clone(attr(child(merged,"position"))),table.clone(attr(child(merged,"orientation"))),table.clone(attr(child(merged,"size")))
         -- A component may carry its own layout when the element has none.
         if next(position)==nil then
             for _,c in ipairs(children) do
                 local pos=child(c,"position")
-                if pos then position=attr(pos);orientation=attr(child(c,"orientation"));break end
+                if pos then position=table.clone(attr(pos));orientation=table.clone(attr(child(c,"orientation")));break end
             end
         end
         local w,h=val(size.width,width,height,nil),val(size.height,width,height,nil)
@@ -84,7 +86,7 @@ function MenuRedux.mount(root,resources,definition,actions,width,height)
         context.components[key]=components
         local function schedule(node,owner,component)
             for _,e in ipairs(node.children or {}) do
-                if e.tag=="event" then table.insert(pending,{element=owner,component=component,event=e,key=key}) end
+                if e.tag=="event" or e.tag=="function" then table.insert(pending,{element=owner,component=component,event=e,key=key}) end
             end
         end
         function elementObject:GetComponent(name) return components[name] end
@@ -92,17 +94,25 @@ function MenuRedux.mount(root,resources,definition,actions,width,height)
         function elementObject:parent() return context.elementObjects[prefix:sub(1,-2)] end
         function elementObject:name() return name end
         function elementObject:GetVar(n)
-            if not self.vars[n] then self.vars[n]=Variable.new(nil,function(value)
+            if not self.vars[n] then self.vars[n]=Variable.new(orientation[n] or (n=="visible" and 1 or 0),function(value)
                 if n=="visible" then frame.Visible=value~=0 and value~=false end
                 if n=="xOffset" or n=="yOffset" then local l=layout[frame];if l then l.orientation[n]=value;context.dirty=true end end
             end) end
             return self.vars[n]
         end
         function elementObject:DoStoredScript(n) context:dispatch(key,n) end
+        function elementObject:SetupGenericListener(bus,message,event)
+            if bus and bus.listen then
+                local sub=bus:listen(message,function(msg) context:dispatch(key,event,nil,msg) end)
+                table.insert(context.subscriptions,sub)
+            end
+        end
         setmetatable(elementObject,{__call=function(self,n) return self:GetVar(n) end,__index=function(self,n) return components[n] or self:GetElement(n) end})
         schedule(merged,elementObject,nil)
         local function register(c,p,apply)
             local object={vars={}}
+            p.width=p.width or w or 0;p.height=p.height or h or 0
+            p.visible=p.visible==nil and 1 or p.visible
             function object:GetVar(name)
                 if not self.vars[name] then self.vars[name]=Variable.new(p[name],function(v) p[name]=v;apply(name,v) end) end
                 return self.vars[name]
@@ -152,8 +162,8 @@ function MenuRedux.mount(root,resources,definition,actions,width,height)
                 label.ZIndex=160
                 label.Parent=frame
                 local bitmap
-                local font=(resources.data.fonts or {})[p.font or ""]
                 local function redraw()
+                    local font=(resources.data.fonts or {})[p.font or ""]
                     label.Text=localization:getText(tostring(p.text or ""))
                     if font and resources:image(font.image)~="" then
                         if not bitmap then bitmap=BitmapFont.new(frame,resources,font) end
@@ -175,10 +185,11 @@ function MenuRedux.mount(root,resources,definition,actions,width,height)
                 if comp then
                     local anim=require(script.Parent.AEAnim).new(frame,resources,comp,group)
                     anim:play()
-                    register(c,p,function(name,value)
+                    local component=register(c,p,function(name,value)
                         if name=="animation" and anim:hasAnimation(value) then anim:setAnimation(value);anim:play()
                         elseif name=="visible" then for _,s in ipairs(anim.sprites) do s.gui.Visible=value~=0 end end
                     end)
+                    anim.finished=function() context:dispatch(key,"onAnimationFinished",component) end
                     table.insert(context.animations,anim)
                     w=w or comp.width;h=h or comp.height
                 end
@@ -274,7 +285,7 @@ function MenuRedux.mount(root,resources,definition,actions,width,height)
         local e=entry.event
         local native=actions[entry.key..":"..e.attrs.name]
         if native then native(context,entry.key,...);return end
-        local env={element=entry.element,component=entry.component,
+        local env={element=entry.element,component=entry.component,msg=(...),
             screenWidth=function() return width end,screenHeight=function() return height end,
             deviceScaleX=function() return 1 end,deviceScaleY=function() return 1 end,
             print=function() end}
@@ -282,10 +293,14 @@ function MenuRedux.mount(root,resources,definition,actions,width,height)
         local unsupported=MenuScript.run(e.text,env)
         if #unsupported>0 then context.unsupported=context.unsupported or {};context.unsupported[entry.key..":"..e.attrs.name]=unsupported end
     end
+    local depth=0
     function context:dispatch(elementPath,event,component,...)
+        if depth>=16 then return end
+        depth+=1
         for _,entry in ipairs(pending) do
             if entry.key==elementPath and entry.event.attrs.name==event and (component==nil or component==entry.component) then run(entry,...) end
         end
+        depth-=1
         if self.dirty then self:solve() end
     end
     for _,event in ipairs({"onInit","onPostInit","onPostSolve"}) do
