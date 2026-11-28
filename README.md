@@ -10,6 +10,10 @@ Roblox-native 2D compatibility layer based on HydraLegacy's reconstructed resour
 
 Install Rojo 7 and its Studio plugin, then run `rojo serve` in this folder and connect the plugin. Play the place. The reusable module is `src/Hydra`; the demo is separate.
 
+## Studio runtime smoke test
+
+Start a client Play session and paste the contents of [tests/studio_smoke.luau](tests/studio_smoke.luau) into Studio's client Command Bar. It checks actual GUI creation, sprite geometry and picking, native menu initialization and text properties, animation construction and cleanup. The test is not executed by the command-line workflow.
+
 ## Asset pipeline
 
 On Windows, with HydraLegacy cloned beside this repository:
