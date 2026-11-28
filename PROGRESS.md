@@ -1,3 +1,3 @@
-# Estimated Hydra port progress: 69%
+# Estimated Hydra port progress: 71%
 
-Implementation estimate. Pass 11 adds hierarchy and outer transforms, layer queries, effect transforms, text layout and popup layering. Native shear, picking, audio mixing and Studio verification remain incomplete.
+Implementation estimate, not Studio parity. Pass 12 adds transformed sprite and animation layer picking and axis-aligned clipping helpers. Alpha-mask picking, exact affine rendering and native mixing remain incomplete.

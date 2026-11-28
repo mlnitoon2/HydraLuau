@@ -68,3 +68,12 @@ comp = { layers = {
 poses = Pose.resolve(comp, 0)
 assert(not poses[1].valid and not poses[2].valid)
 print("Animation hierarchy tests passed")
+
+local Picking = require("../src/Hydra/Picking")
+assert(Picking.contains({0,2,-2,0,100,100},94,104,0,0,10,10))
+assert(not Picking.contains({0,2,-2,0,100,100},101,104,0,0,10,10))
+assert(Picking.contains({-1,0,0,1,10,0},5,5,0,0,10,10))
+assert(not Picking.contains({0,0,0,0,0,0},0,0,0,0,10,10))
+assert(Picking.intersect({0,0,10,10},{5,6,12,12})[3]==10)
+assert(Picking.intersect({0,0,10,10},{10,0,15,15})==nil)
+print("Affine sprite picking tests passed")
