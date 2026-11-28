@@ -287,10 +287,11 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
             return name
         end
         function elementObject:GetVar(n)
-            if n=="absX" or n=="absY" then
-                local scale=root.AbsoluteSize/Vector2.new(width,height)
-                local pos=frame.AbsolutePosition-root.AbsolutePosition
-                local value=n=="absX" and pos.X/math.max(scale.X,0.0001) or pos.Y/math.max(scale.Y,0.0001)
+            if n == "absX" or n == "absY" then
+                local scale = root.AbsoluteSize / Vector2.new(width, height)
+                local pos = frame.AbsolutePosition - root.AbsolutePosition
+                local value = n == "absX" and pos.X / math.max(scale.X, 0.0001)
+                    or pos.Y / math.max(scale.Y, 0.0001)
                 return Variable.new(value)
             end
             if not self.vars[n] then
@@ -497,15 +498,23 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
                         slice:setVisible(visible)
                     elseif currentCell then
                         local scale = tonumber(p.size) or 1
-                        local sx=visualWidth/(currentCell.ow or currentCell.w)*scale
-                        local sy=visualHeight/(currentCell.oh or currentCell.h)*scale
-                        local cellToDraw=currentCell
-                        if p.maskWidth~=nil or p.maskHeight~=nil then
-                            local maskWidth=tonumber(p.maskWidth) or visualWidth
-                            local maskHeight=tonumber(p.maskHeight) or visualHeight
-                            cellToDraw=resources:clipCell(currentCell,0,0,maskWidth/math.max(math.abs(sx),0.0001),maskHeight/math.max(math.abs(sy),0.0001))
+                        local sx = visualWidth / (currentCell.ow or currentCell.w) * scale
+                        local sy = visualHeight / (currentCell.oh or currentCell.h) * scale
+                        local cellToDraw = currentCell
+                        if p.maskWidth ~= nil or p.maskHeight ~= nil then
+                            local maskWidth = tonumber(p.maskWidth) or visualWidth
+                            local maskHeight = tonumber(p.maskHeight) or visualHeight
+                            cellToDraw = resources:clipCell(
+                                currentCell,
+                                0,
+                                0,
+                                maskWidth / math.max(math.abs(sx), 0.0001),
+                                maskHeight / math.max(math.abs(sy), 0.0001)
+                            )
                         end
-                        if not sprite:setCell(cellToDraw) then return end
+                        if not sprite:setCell(cellToDraw) then
+                            return
+                        end
                         sprite:pose(
                             x,
                             y,
@@ -706,88 +715,158 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
                 local action = actions[key] or actions[name]
                 local hasEvent, hasDrag = false, false
                 for _, e in ipairs(c.children or {}) do
-                    if e.tag=="event" and e.attrs.name:match("^onTouch") then
-                        hasEvent=true
-                        hasDrag=hasDrag or e.attrs.name=="onTouchDrag"
+                    if e.tag == "event" and e.attrs.name:match("^onTouch") then
+                        hasEvent = true
+                        hasDrag = hasDrag or e.attrs.name == "onTouchDrag"
                     end
                 end
-                local p=properties(c,vars,width,height)
+                local p = properties(c, vars, width, height)
                 local function redrawTouch()
-                    local active=(action~=nil or hasEvent) and p.enabled~=0 and p.enabled~=false
-                    button.Active=active
-                    button.Interactable=active
-                    button.Visible=active
-                    local w0,h0=tonumber(p.width),tonumber(p.height)
-                    button.Size=UDim2.new(w0 and w0>0 and 0 or 1,w0 and w0>0 and w0 or 0,h0 and h0>0 and 0 or 1,h0 and h0>0 and h0 or 0)
-                    button.Position=UDim2.fromOffset(tonumber(p.xOffset) or 0,tonumber(p.yOffset) or 0)
+                    local active = (action ~= nil or hasEvent)
+                        and p.enabled ~= 0
+                        and p.enabled ~= false
+                    button.Active = active
+                    button.Interactable = active
+                    button.Visible = active
+                    local w0, h0 = tonumber(p.width), tonumber(p.height)
+                    button.Size = UDim2.new(
+                        w0 and w0 > 0 and 0 or 1,
+                        w0 and w0 > 0 and w0 or 0,
+                        h0 and h0 > 0 and 0 or 1,
+                        h0 and h0 > 0 and h0 or 0
+                    )
+                    button.Position =
+                        UDim2.fromOffset(tonumber(p.xOffset) or 0, tonumber(p.yOffset) or 0)
                 end
-                local component=register(c,p,function() redrawTouch() end)
-                component.gui=button
+                local component = register(c, p, function()
+                    redrawTouch()
+                end)
+                component.gui = button
                 function component:setSize(newSize)
-                    p.width,p.height=newSize.X,newSize.Y
+                    p.width, p.height = newSize.X, newSize.Y
                     redrawTouch()
                 end
                 redrawTouch()
                 if action or hasEvent then
                     local activeInput, previous, moveConnection, endConnection
                     local function showPressed(pressed)
-                        if components.UpSprite then components.UpSprite("visible"):SetInt(pressed and 0 or 1) end
-                        if components.DownSprite then components.DownSprite("visible"):SetInt(pressed and 1 or 0) end
+                        if components.UpSprite then
+                            components.UpSprite("visible"):SetInt(pressed and 0 or 1)
+                        end
+                        if components.DownSprite then
+                            components.DownSprite("visible"):SetInt(pressed and 1 or 0)
+                        end
                     end
-                    local function dispatchPointer(event,position)
-                        local screen=Vector2.new(position.X,position.Y)
-                        local scale=root.AbsoluteSize/Vector2.new(width,height)
-                        scale=Vector2.new(math.max(scale.X,0.0001),math.max(scale.Y,0.0001))
-                        local absolute=(screen-root.AbsolutePosition)/scale
-                        local relative=(screen-button.AbsolutePosition)/scale
-                        local delta=previous and (screen-previous)/scale or Vector2.zero
-                        previous=screen
-                        context:dispatch(key,event,component,absolute.X,absolute.Y,relative.X,relative.Y,delta.X,delta.Y)
+                    local function dispatchPointer(event, position)
+                        local screen = Vector2.new(position.X, position.Y)
+                        local scale = root.AbsoluteSize / Vector2.new(width, height)
+                        scale = Vector2.new(math.max(scale.X, 0.0001), math.max(scale.Y, 0.0001))
+                        local absolute = (screen - root.AbsolutePosition) / scale
+                        local relative = (screen - button.AbsolutePosition) / scale
+                        local delta = previous and (screen - previous) / scale or Vector2.zero
+                        previous = screen
+                        context:dispatch(
+                            key,
+                            event,
+                            component,
+                            absolute.X,
+                            absolute.Y,
+                            relative.X,
+                            relative.Y,
+                            delta.X,
+                            delta.Y
+                        )
                     end
                     local function cleanup()
-                        activeInput=nil
-                        previous=nil
-                        if moveConnection then moveConnection:Disconnect();moveConnection=nil end
-                        if endConnection then endConnection:Disconnect();endConnection=nil end
+                        activeInput = nil
+                        previous = nil
+                        if moveConnection then
+                            moveConnection:Disconnect()
+                            moveConnection = nil
+                        end
+                        if endConnection then
+                            endConnection:Disconnect()
+                            endConnection = nil
+                        end
                     end
                     button.Destroying:Connect(cleanup)
                     button.InputBegan:Connect(function(input)
-                        if not button.Active or activeInput then return end
-                        if input.UserInputType~=Enum.UserInputType.MouseButton1 and input.UserInputType~=Enum.UserInputType.Touch then return end
-                        activeInput=input
-                        dispatchPointer("onTouchDown",input.Position)
-                        if not button.Parent then cleanup();return end
+                        if not button.Active or activeInput then
+                            return
+                        end
+                        if
+                            input.UserInputType ~= Enum.UserInputType.MouseButton1
+                            and input.UserInputType ~= Enum.UserInputType.Touch
+                        then
+                            return
+                        end
+                        activeInput = input
+                        dispatchPointer("onTouchDown", input.Position)
+                        if not button.Parent then
+                            cleanup()
+                            return
+                        end
                         showPressed(true)
-                        moveConnection=UserInputService.InputChanged:Connect(function(changed)
-                            if not activeInput or not button.Active then return end
-                            if changed==activeInput or (activeInput.UserInputType==Enum.UserInputType.MouseButton1 and changed.UserInputType==Enum.UserInputType.MouseMovement) then
-                                dispatchPointer("onTouchDrag",changed.Position)
+                        moveConnection = UserInputService.InputChanged:Connect(function(changed)
+                            if not activeInput or not button.Active then
+                                return
+                            end
+                            if
+                                changed == activeInput
+                                or (
+                                    activeInput.UserInputType == Enum.UserInputType.MouseButton1
+                                    and changed.UserInputType
+                                        == Enum.UserInputType.MouseMovement
+                                )
+                            then
+                                dispatchPointer("onTouchDrag", changed.Position)
                             end
                         end)
-                        endConnection=UserInputService.InputEnded:Connect(function(ended)
-                            if ended~=activeInput then return end
-                            local pos=Vector2.new(ended.Position.X,ended.Position.Y)
-                            local origin,extent=button.AbsolutePosition,button.AbsoluteSize
-                            local inside=pos.X>=origin.X and pos.Y>=origin.Y and pos.X<origin.X+extent.X and pos.Y<origin.Y+extent.Y
-                            local enabled=button.Active
-                            dispatchPointer("onTouchRelease",ended.Position)
-                            if button.Parent then showPressed(false) end
+                        endConnection = UserInputService.InputEnded:Connect(function(ended)
+                            if ended ~= activeInput then
+                                return
+                            end
+                            local pos = Vector2.new(ended.Position.X, ended.Position.Y)
+                            local origin, extent = button.AbsolutePosition, button.AbsoluteSize
+                            local inside = pos.X >= origin.X
+                                and pos.Y >= origin.Y
+                                and pos.X < origin.X + extent.X
+                                and pos.Y < origin.Y + extent.Y
+                            local enabled = button.Active
+                            dispatchPointer("onTouchRelease", ended.Position)
+                            if button.Parent then
+                                showPressed(false)
+                            end
                             if enabled and button.Parent and (inside or hasDrag) then
-                                if action then action(context,key,component)
-                                else dispatchPointer("onTouchUp",ended.Position) end
+                                if action then
+                                    action(context, key, component)
+                                else
+                                    dispatchPointer("onTouchUp", ended.Position)
+                                end
                             end
                             cleanup()
                         end)
                     end)
                     -- Keyboard/gamepad activation is independent of pointer gestures.
                     button.Activated:Connect(function(input)
-                        if not button.Active or activeInput then return end
-                        if input and (input.UserInputType==Enum.UserInputType.MouseButton1 or input.UserInputType==Enum.UserInputType.Touch) then return end
-                        if action then action(context,key,component)
+                        if not button.Active or activeInput then
+                            return
+                        end
+                        if
+                            input
+                            and (
+                                input.UserInputType == Enum.UserInputType.MouseButton1
+                                or input.UserInputType == Enum.UserInputType.Touch
+                            )
+                        then
+                            return
+                        end
+                        if action then
+                            action(context, key, component)
                         else
-                            local center=button.AbsolutePosition+button.AbsoluteSize/2
-                            dispatchPointer("onTouchUp",center)
-                            previous=nil
+                            local center = button.AbsolutePosition + button.AbsoluteSize / 2
+                            dispatchPointer("onTouchUp", center)
+                            previous = nil
                         end
                     end)
                 end
