@@ -1,3 +1,3 @@
-# Estimated Hydra port progress: 85%
+# Estimated Hydra port progress: 88%
 
-Implementation estimate, not measured native parity. Pass 15 adds native effect interval handling, particle paths and centered drawing, atlas masks, pointer drag coordinates, variable presence and AEAnim API improvements. Native mixer, affine shear, exact rotated clipping and Studio execution remain unverified.
+Implementation estimate, not verified native parity. Pass 16 adds recovered animation layer properties, loop clock and crop validation, plus audio start/resume handling. Roblox renderer/mixer limits and Studio integration remain outstanding.
