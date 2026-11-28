@@ -1,3 +1,3 @@
-# Estimated Hydra implementation progress: 94% (97% target)
+# Estimated Hydra implementation progress: 97%
 
-Pass 20 adds native swipe state, menu integration, touch release ordering and additional Lua control flow. Estimate is subjective implementation coverage, not measured equivalence. Full native affine rendering, stereo mixing, script language coverage and Studio behavior still require work.
+Pass 21 adds native bar and slider components, clipChildren handling, and a testable PCM reference mixer. Subjective implementation estimate, not proof of runtime equivalence. Remaining gaps: actual PCM output, exact affine shear/blends, full Lua language compatibility, Studio validation and media installation.

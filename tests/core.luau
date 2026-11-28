@@ -247,3 +247,26 @@ assert(
 )
 assert(animatedAtlas:animationFrames("anim", "flame") == frames)
 print("Native sprite animation frame sorting passed")
+
+local Mixer = require("../src/Hydra/PCMMixer")
+local mixer = Mixer.new(1000)
+local sample = { channels = 1, sampleRate = 1000, samples = { 0, 1, -1 } }
+local voice = mixer:play(sample, false, 1, 1)
+mixer:setPitch(voice, 0.5)
+local ended = 0
+mixer:onVoiceFinished(voice, function(id)
+    assert(id == voice)
+    ended += 1
+end)
+local pcm = mixer:mix(3)
+assert(pcm[1] == 0 and pcm[2] == 0 and pcm[3] == 0 and pcm[4] == 0.5 and pcm[6] == 1)
+mixer:pauseAll(true)
+assert(mixer:mix(2)[2] == 0 and mixer:playing(voice))
+mixer:pauseAll(false)
+mixer:mix(3)
+assert(ended == 1 and not mixer:playing(voice))
+local loop = mixer:play(sample, true, 1, -1)
+mixer:setMasterVolume(0.5)
+local output = mixer:mix(5)
+assert(output[3] == 0.5 and output[4] == 0 and output[9] == 0.5 and mixer:playing(loop))
+print("Native reference PCM mixing passed")
