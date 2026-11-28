@@ -49,6 +49,10 @@ Pooled particle sprites to reduce GUI allocation churn, active sound volume/mute
 
 Original Menu Redux template interpolation (including component:GetVar forms), preflight property evaluation, dynamic sprite registration, atlas-aware nine-slice rendering, component sizing/tint/rotation, and bounded numeric for loops. Original menu event execution remains a subset of Lua; native game functions require explicit bindings. Studio parity is still unverified.
 
+## Pass 23
+
+Fixed numerical animation frame order across zero-padded and unpadded names, added extensionless native image/audio lookup, and connected a single managed MP3 track with finite loops and separate music volume to menu playback. The Roblox mixer is still an adaptation, not native sample output.
+
 ## Pass 22
 
 Original menu string-call syntax, hexadecimal literals, table constructors, bounded pairs/ipairs loops, component and element absolute size methods and child lookup fallback. Added RIFF/WAVE decoding for integer PCM and float PCM to the portable reference audio path. Actual Roblox audio still uses uploaded assets. Regression coverage expanded.

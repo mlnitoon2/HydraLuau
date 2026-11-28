@@ -294,3 +294,12 @@ buffer.writeu32(b, 40, 8)
 assert(not pcall(wav.parse, b))
 assert(E.evaluate("0xFF + 1", {}) == 256)
 print("RIFF PCM decoding and hexadecimal literals passed")
+
+local mixedAtlas = Resources.new({ atlases = { ["xml_resources/test.xml"] = { cells = { fire_02 = {}, fire1 = {}, fire_10 = {}, fire003 = {} } } } },
+    { ["audio/sfx/click.wav"] = 123, ["gfx/test.png"] = 456 })
+local ordered = mixedAtlas:animationFrames("test", "fire")
+assert(table.concat(ordered, ",") == "fire1,fire_02,fire003,fire_10")
+assert(#mixedAtlas:animationFrames(nil, "fire") == 0)
+assert(mixedAtlas:image("audio/sfx/click") == "rbxassetid://123")
+assert(mixedAtlas:image("gfx/test") == "rbxassetid://456")
+print("Native frame number and extensionless resource alias tests passed")
