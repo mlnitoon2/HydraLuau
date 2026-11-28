@@ -26,7 +26,8 @@ function Resources:image(path)
     end
     local id = self.ids[path]
     if id == nil then
-        local alternate = path:match("%.pvr$") and path:gsub("%.pvr$",".png") or path:gsub("%.png$",".pvr")
+        local alternate = path:match("%.pvr$") and path:gsub("%.pvr$", ".png")
+            or path:gsub("%.png$", ".pvr")
         id = self.ids[alternate]
     end
     if id == nil then
@@ -46,7 +47,9 @@ function Resources:cell(sheet, name)
         return nil
     end
     sheet = normalize(sheet)
-    if not sheet:match("%.xml$") then sheet ..= ".xml" end
+    if not sheet:match("%.xml$") then
+        sheet ..= ".xml"
+    end
     if not sheet:find("/", 1, true) then
         sheet = "xml_resources/" .. sheet
     end
@@ -70,13 +73,20 @@ function Resources:cell(sheet, name)
 end
 
 function Resources:raw(path, crop)
-    if type(path) ~= "string" then return nil end
+    if type(path) ~= "string" then
+        return nil
+    end
     path = normalize(path)
     local images = self.data.images or {}
     if not images[path] then
-        if not path:match("%.[%w]+$") then path ..= ".png" end
-        local alternate = path:match("%.pvr$") and path:gsub("%.pvr$",".png") or path:gsub("%.png$",".pvr")
-        if not images[path] and images[alternate] then path = alternate end
+        if not path:match("%.[%w]+$") then
+            path ..= ".png"
+        end
+        local alternate = path:match("%.pvr$") and path:gsub("%.pvr$", ".png")
+            or path:gsub("%.png$", ".pvr")
+        if not images[path] and images[alternate] then
+            path = alternate
+        end
     end
     if not crop and self.rawCache[path] then
         return self.rawCache[path]
@@ -98,10 +108,16 @@ function Resources:raw(path, crop)
 end
 
 function Resources:menu(path)
-    if type(path) ~= "string" then return nil end
+    if type(path) ~= "string" then
+        return nil
+    end
     path = normalize(path)
-    if not path:match("%.xml$") then path ..= ".xml" end
-    if not path:find("/",1,true) then path = "menus/" .. path end
+    if not path:match("%.xml$") then
+        path ..= ".xml"
+    end
+    if not path:find("/", 1, true) then
+        path = "menus/" .. path
+    end
     return (self.data.menus or {})[path]
 end
 return Resources

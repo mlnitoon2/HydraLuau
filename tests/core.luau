@@ -88,9 +88,16 @@ assert(Picking.intersect({ 0, 0, 10, 10 }, { 10, 0, 15, 15 }) == nil)
 print("Affine sprite picking tests passed")
 
 local Resources = require("../src/Hydra/Resources")
-local res = Resources.new({atlases={["xml_resources/sample.xml"]={image="art.pvr",cells={tile={w=2,h=3}}}},images={["art.pvr"]={w=8,h=8}},menus={["menus/test.xml"]={tag="menu"}}},{["art.png"]=123})
-assert(res:cell("sample","tile").w==2)
-assert(res:raw("art").h==8)
-assert(res:image("art.pvr")=="rbxassetid://123")
-assert(res:menu("test").tag=="menu")
+local res = Resources.new(
+    {
+        atlases = { ["xml_resources/sample.xml"] = { image = "art.pvr", cells = { tile = { w = 2, h = 3 } } } },
+        images = { ["art.pvr"] = { w = 8, h = 8 } },
+        menus = { ["menus/test.xml"] = { tag = "menu" } },
+    },
+    { ["art.png"] = 123 }
+)
+assert(res:cell("sample", "tile").w == 2)
+assert(res:raw("art").h == 8)
+assert(res:image("art.pvr") == "rbxassetid://123")
+assert(res:menu("test").tag == "menu")
 print("Resource name resolution tests passed")

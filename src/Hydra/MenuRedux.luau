@@ -613,7 +613,9 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
                 local comp = group and group[p.animation or ""]
                 if comp then
                     local anim = require(script.Parent.AEAnim).new(frame, resources, comp, group)
-                    anim.z = (actions.zOffset or 0) + 100 - math.clamp(tonumber(orientation.priority) or 0,-50,50)
+                    anim.z = (actions.zOffset or 0)
+                        + 100
+                        - math.clamp(tonumber(orientation.priority) or 0, -50, 50)
                     anim:play()
                     local component = register(c, p, function(name, value)
                         if name == "animation" and anim:hasAnimation(value) then
@@ -711,7 +713,9 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
                         end
                     end)
                     button.InputBegan:Connect(function(input)
-                        if not button.Active then return end
+                        if not button.Active then
+                            return
+                        end
                         if
                             input.UserInputType == Enum.UserInputType.MouseButton1
                             or input.UserInputType == Enum.UserInputType.Touch
@@ -726,8 +730,12 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
                         end
                     end)
                     button.MouseLeave:Connect(function()
-                        if components.UpSprite then components.UpSprite("visible"):SetInt(1) end
-                        if components.DownSprite then components.DownSprite("visible"):SetInt(0) end
+                        if components.UpSprite then
+                            components.UpSprite("visible"):SetInt(1)
+                        end
+                        if components.DownSprite then
+                            components.DownSprite("visible"):SetInt(0)
+                        end
                     end)
                     button.InputEnded:Connect(function(input)
                         if
@@ -759,39 +767,63 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
     -- Resolve SCREEN positions against the menu container so teardown is complete.
     root = container
     -- The XML menu itself is a script receiver, not just a list of elements.
-    local rootObject = {vars = {}}
+    local rootObject = { vars = {} }
     context.elementObjects[""] = rootObject
     frameByObject[rootObject] = container
-    function rootObject:GetElement(name) return context.elementObjects[name] end
-    function rootObject:GetReceiver() return self end
-    function rootObject:root() return context end
-    function rootObject:name() return "" end
-    function rootObject:getSize() return Vector2.new(width,height) end
+    function rootObject:GetElement(name)
+        return context.elementObjects[name]
+    end
+    function rootObject:GetReceiver()
+        return self
+    end
+    function rootObject:root()
+        return context
+    end
+    function rootObject:name()
+        return ""
+    end
+    function rootObject:getSize()
+        return Vector2.new(width, height)
+    end
     function rootObject:GetVar(name)
-        if not self.vars[name] then self.vars[name] = Variable.new(0) end
+        if not self.vars[name] then
+            self.vars[name] = Variable.new(0)
+        end
         return self.vars[name]
     end
-    function rootObject:DoStoredScript(name, ...) context:dispatch("", name, nil, ...) end
-    local rootListeners = {}
-    function rootObject:SetupGenericListener(bus,message,event)
-        if not bus or not bus.listen then return end
-        local listenerKey = message .. ":" .. event
-        if rootListeners[listenerKey] then return end
-        local sub = bus:listen(message,function(msg) context:dispatch("",event,nil,msg) end)
-        rootListeners[listenerKey] = sub
-        table.insert(context.subscriptions,sub)
+    function rootObject:DoStoredScript(name, ...)
+        context:dispatch("", name, nil, ...)
     end
-    setmetatable(rootObject,{
-        __index = function(self,name) return self:GetElement(name) end,
-        __call = function(self,name) return self:GetVar(name) end,
+    local rootListeners = {}
+    function rootObject:SetupGenericListener(bus, message, event)
+        if not bus or not bus.listen then
+            return
+        end
+        local listenerKey = message .. ":" .. event
+        if rootListeners[listenerKey] then
+            return
+        end
+        local sub = bus:listen(message, function(msg)
+            context:dispatch("", event, nil, msg)
+        end)
+        rootListeners[listenerKey] = sub
+        table.insert(context.subscriptions, sub)
+    end
+    setmetatable(rootObject, {
+        __index = function(self, name)
+            return self:GetElement(name)
+        end,
+        __call = function(self, name)
+            return self:GetVar(name)
+        end,
     })
     for _, node in ipairs(definition.children or {}) do
-        if (node.tag=="event" or node.tag=="function") and node.attrs and node.attrs.name then
-            local entry = {element=rootObject,event=node,key="",variables={}}
-            table.insert(pending,entry)
+        if (node.tag == "event" or node.tag == "function") and node.attrs and node.attrs.name then
+            local entry = { element = rootObject, event = node, key = "", variables = {} }
+            table.insert(pending, entry)
             local eventKey = ":" .. node.attrs.name
             pendingByKey[eventKey] = pendingByKey[eventKey] or {}
-            table.insert(pendingByKey[eventKey],entry)
+            table.insert(pendingByKey[eventKey], entry)
         end
     end
     for _, n in ipairs(definition.children or {}) do
@@ -1008,10 +1040,10 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
         depth += 1
         for _, entry in ipairs(table.clone(pendingByKey[elementPath .. ":" .. event] or {})) do
             if component == nil or component == entry.component then
-                local ok, err = pcall(run,entry,...)
+                local ok, err = pcall(run, entry, ...)
                 if not ok then
                     context.unsupported = context.unsupported or {}
-                    context.unsupported[entry.key .. ":" .. event] = {tostring(err)}
+                    context.unsupported[entry.key .. ":" .. event] = { tostring(err) }
                 end
             end
         end
@@ -1050,7 +1082,9 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
             return nil
         end
         local parentLayout = layout[parentFrame]
-        if not parentLayout and parentElement ~= rootObject then return nil end
+        if not parentLayout and parentElement ~= rootObject then
+            return nil
+        end
         local prefix = parentLayout and parentLayout.key .. "/" or ""
         templateSequence += 1
         local name = type(instanceName) == "string" and instanceName ~= "" and instanceName
