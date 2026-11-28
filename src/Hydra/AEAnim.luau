@@ -323,7 +323,8 @@ function AEAnim:play(loop)
 end
 
 function AEAnim:setAnimation(name)
-    local comp = assert(Pose.findComposition(self.group, name), "Unknown composition: " .. tostring(name))
+    local comp =
+        assert(Pose.findComposition(self.group, name), "Unknown composition: " .. tostring(name))
     self:clearEffects()
     self.comp = comp
     if self.clearValues then
@@ -430,7 +431,8 @@ function AEAnim:setTime(value)
     local _, effects = Pose.draws(self.comp, self.group, self.time)
     for _, effect in effects do
         if effect.layer.type == 4 then
-            self.effects[effect.key] = EffectClock.seek(self.time, effect.layer.start or 0, effect.layer.endTime or -1)
+            self.effects[effect.key] =
+                EffectClock.seek(self.time, effect.layer.start or 0, effect.layer.endTime or -1)
         end
     end
 end
@@ -451,9 +453,16 @@ function AEAnim:getLayerSize(name)
             end
             local remap = self.remaps[name]
             local path = remap and remap.path and remap.path ~= "" and remap.path or layer.path
-            local spriteName = remap and remap.sprite and remap.sprite ~= "" and remap.sprite or pose.sprite
-            local cell = path and (spriteName ~= "" and self.resources:cell(path, spriteName) or self.resources:raw(path))
-            if cell then return Vector2.new(cell.ow or cell.w, cell.oh or cell.h) end
+            local spriteName = remap and remap.sprite and remap.sprite ~= "" and remap.sprite
+                or pose.sprite
+            local cell = path
+                and (
+                    spriteName ~= "" and self.resources:cell(path, spriteName)
+                    or self.resources:raw(path)
+                )
+            if cell then
+                return Vector2.new(cell.ow or cell.w, cell.oh or cell.h)
+            end
         end
     end
 end

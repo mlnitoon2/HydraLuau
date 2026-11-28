@@ -159,12 +159,21 @@ end
 -- before adding the serialized loop marker.
 
 -- Animation IDs are the original zero-based serialization order, not alphabetical order.
+
 function Pose.findComposition(group, nameOrIndex)
-    if not group then return nil end
-    if type(nameOrIndex) == "string" then return group[nameOrIndex] end
-    if type(nameOrIndex) ~= "number" or nameOrIndex < 0 or nameOrIndex % 1 ~= 0 then return nil end
+    if not group then
+        return nil
+    end
+    if type(nameOrIndex) == "string" then
+        return group[nameOrIndex]
+    end
+    if type(nameOrIndex) ~= "number" or nameOrIndex < 0 or nameOrIndex % 1 ~= 0 then
+        return nil
+    end
     for _, comp in group do
-        if type(comp) == "table" and comp.index == nameOrIndex then return comp end
+        if type(comp) == "table" and comp.index == nameOrIndex then
+            return comp
+        end
     end
 end
 
