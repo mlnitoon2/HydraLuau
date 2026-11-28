@@ -180,11 +180,7 @@ function Pose.draws(comp, group, time, outer, alpha)
                         time = t,
                         key = instancePath .. ":" .. i,
                     })
-                elseif
-                    l.type ~= 4
-                    and l.type ~= 5
-                    and not string.match(l.name, "%.psi$")
-                then
+                elseif l.type ~= 4 and l.type ~= 5 and not string.match(l.name, "%.psi$") then
                     local m = p.matrix
                     table.insert(draws, {
                         name = l.name,

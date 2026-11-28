@@ -53,7 +53,10 @@ function AEAnim:outerMatrix()
     local xOffset = self.hflip and self.comp.width * self.scale or 0
     local yOffset = self.vflip and self.comp.height * self.scale or 0
     return {
-        cosine * xScale, sine * xScale, -sine * yScale, cosine * yScale,
+        cosine * xScale,
+        sine * xScale,
+        -sine * yScale,
+        cosine * yScale,
         self.origin.X + cosine * xOffset - sine * yOffset,
         self.origin.Y + sine * xOffset + cosine * yOffset,
     }
@@ -77,7 +80,7 @@ function AEAnim:seek(t, dt)
     local textSeen = {}
     for i, source in ipairs(frame) do
         local d = table.clone(source)
-        local m = Pose.multiply(outer, {d.a, d.b, d.c, d.d, d.tx, d.ty})
+        local m = Pose.multiply(outer, { d.a, d.b, d.c, d.d, d.tx, d.ty })
         d.a, d.b, d.c, d.d, d.tx, d.ty = table.unpack(m)
         local sprite = self.sprites[i]
         if not sprite then
@@ -100,10 +103,8 @@ function AEAnim:seek(t, dt)
             local width, height =
                 override.width or math.max(1, d.cropW), override.height or math.max(1, d.cropH)
             local cx, cy = width / 2, height / 2
-            label.Position = UDim2.fromOffset(
-                d.tx + d.a * cx + d.c * cy,
-                d.ty + d.b * cx + d.d * cy
-            )
+            label.Position =
+                UDim2.fromOffset(d.tx + d.a * cx + d.c * cy, d.ty + d.b * cx + d.d * cy)
             label.Size = UDim2.fromOffset(width * sx, height * sy)
             label.Rotation = math.deg(math.atan2(d.b, d.a))
             label.Text = override.text
@@ -140,7 +141,11 @@ function AEAnim:seek(t, dt)
                 angle,
                 self.visible and d.opacity / 100 * self.alpha or 0,
                 self.z + i,
-                Color3.new((d.r or 255) / 255 * self.tint.R, (d.g or 255) / 255 * self.tint.G, (d.blue or 255) / 255 * self.tint.B)
+                Color3.new(
+                    (d.r or 255) / 255 * self.tint.R,
+                    (d.g or 255) / 255 * self.tint.G,
+                    (d.blue or 255) / 255 * self.tint.B
+                )
             )
         end
     end
@@ -329,26 +334,38 @@ function AEAnim:AddRemap(layer, path, sprite)
 end
 
 function AEAnim:getLayerTransform(name)
-    if not self.comp.layers then return nil end
+    if not self.comp.layers then
+        return nil
+    end
     local poses = Pose.resolve(self.comp, self.time, self:outerMatrix(), 100 * self.alpha)
     for index, layer in ipairs(self.comp.layers) do
-        if layer.name == name and poses[index].valid then return poses[index].matrix end
+        if layer.name == name and poses[index].valid then
+            return poses[index].matrix
+        end
     end
 end
 
 function AEAnim:getLayerPosition(name)
     local m = self:getLayerTransform(name)
-    if m then return Vector2.new(m[5], m[6]) end
+    if m then
+        return Vector2.new(m[5], m[6])
+    end
 end
 
 function AEAnim:getLayerSize(name)
-    if not self.comp.layers then return nil end
+    if not self.comp.layers then
+        return nil
+    end
     for _, layer in self.comp.layers do
         if layer.name == name then
             local child = layer.child and self.group and self.group[layer.child]
-            if child then return Vector2.new(child.width, child.height) end
+            if child then
+                return Vector2.new(child.width, child.height)
+            end
             local pose = Pose.evaluate(layer, self.time)
-            if pose.cropW > 0 and pose.cropH > 0 then return Vector2.new(pose.cropW, pose.cropH) end
+            if pose.cropW > 0 and pose.cropH > 0 then
+                return Vector2.new(pose.cropW, pose.cropH)
+            end
         end
     end
 end
