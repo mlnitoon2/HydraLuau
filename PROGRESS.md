@@ -1,3 +1,3 @@
-# Estimated Hydra port progress: 79%
+# Estimated Hydra port progress: 83%
 
-Implementation estimate. Pass 14 adds bounded while loops, scoped menu variables and native receiver routing. Pixel masks still require resource installation, and exact rendering and Studio execution remain incomplete.
+Implementation estimate, not runtime parity. Pass 15 adds native effect interval handling, particle paths and centered drawing, clipping utilities and more AEAnim API methods. Remaining limitations include native mixer, shear and Studio verification.
