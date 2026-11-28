@@ -1,3 +1,3 @@
-# Estimated Hydra port progress: 63%
+# Estimated Hydra port progress: 67%
 
-Implementation estimate. Pass 10 advances particle simulation, voice lifecycle, animation effects and menu popup management. Native mixer parity, exact particle timing, and Studio verification remain incomplete.
+Implementation estimate. Pass 11 adds native-style hierarchy resolution, outer transforms, layer queries, tint and effect transforms. Exact affine shear, hit picking, native audio and Studio parity remain incomplete.

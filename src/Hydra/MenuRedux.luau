@@ -334,6 +334,10 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
             p.width = p.width or w or 0
             p.height = p.height or h or 0
             p.visible = p.visible == nil and 1 or p.visible
+            function object:size()
+                return self:getSize()
+            end
+
             function object:getSize()
                 return Vector2.new(tonumber(p.width) or 0, tonumber(p.height) or 0)
             end
