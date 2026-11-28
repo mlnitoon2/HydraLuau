@@ -8,8 +8,12 @@ local menu
 local sprite
 local ok, err = xpcall(function()
     local resources = Hydra.Resources.new({
-        atlases = { ["xml_resources/test.xml"] = { image = "test.png",
-            cells = { one = { x = 0, y = 0, w = 12, h = 10, ox = 2, oy = 3, ow = 20, oh = 20 } } } },
+        atlases = {
+            ["xml_resources/test.xml"] = {
+                image = "test.png",
+                cells = { one = { x = 0, y = 0, w = 12, h = 10, ox = 2, oy = 3, ow = 20, oh = 20 } },
+            },
+        },
     }, { ["test.png"] = "rbxasset://textures/ui/GuiImagePlaceholder.png" })
     sprite = Hydra.Sprite.new(canvas.root, resources)
     assert(sprite:setCell(resources:cell("test", "one")))
@@ -20,11 +24,23 @@ local ok, err = xpcall(function()
     assert(not sprite.gui.Visible, "Zero-opacity visibility")
     menu = Hydra.MenuRedux.mount(canvas.root, resources, {
         children = {
-            { tag = "element", attrs = { name = "Test" }, children = {
-                { tag = "size", attrs = { width = "160", height = "60" } },
-                { tag = "textComponent", attrs = { name = "Text" }, props = { text = "Before", width = 120, height = 30 } },
-                { tag = "event", attrs = { name = "onInit" }, text = 'element["Text"]("text"):SetString("After")' },
-            } },
+            {
+                tag = "element",
+                attrs = { name = "Test" },
+                children = {
+                    { tag = "size", attrs = { width = "160", height = "60" } },
+                    {
+                        tag = "textComponent",
+                        attrs = { name = "Text" },
+                        props = { text = "Before", width = 120, height = 30 },
+                    },
+                    {
+                        tag = "event",
+                        attrs = { name = "onInit" },
+                        text = 'element["Text"]("text"):SetString("After")',
+                    },
+                },
+            },
         },
     }, {}, 640, 400)
     local text = assert(menu:GetComponent("Test", "Text"), "Menu text component")
@@ -38,8 +54,12 @@ local ok, err = xpcall(function()
     anim:seek(0.5)
     anim:destroy()
 end, debug.traceback)
-if menu then menu:destroy() end
-if sprite then sprite:destroy() end
+if menu then
+    menu:destroy()
+end
+if sprite then
+    sprite:destroy()
+end
 canvas:destroy()
 assert(ok, err)
 print("Hydra Studio smoke test passed")
