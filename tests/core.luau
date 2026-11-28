@@ -233,3 +233,13 @@ swipe.properties.scrollTarget = 0
 swipe:tick(0.1)
 assert(swipe.offset == 0 and swipe.properties.scrollTarget == nil)
 print("Native swipe drag, bounds, momentum and target passed")
+
+local animatedAtlas = Resources.new({
+    atlases = {
+        ["xml_resources/anim.xml"] = { cells = { flame_10 = {}, flame_2 = {}, flame_1 = {}, flame_bad = {}, flame = {} } },
+    },
+})
+local frames = animatedAtlas:animationFrames("anim", "flame")
+assert(#frames == 3 and frames[1] == "flame_1" and frames[2] == "flame_2" and frames[3] == "flame_10")
+assert(animatedAtlas:animationFrames("anim", "flame") == frames)
+print("Native sprite animation frame sorting passed")

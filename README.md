@@ -51,7 +51,7 @@ Original Menu Redux template interpolation (including component:GetVar forms), p
 
 ## Pass 20
 
-Menu Redux now registers swipe components, supports native scroll bounds, touch capture, six-pixel click suppression, momentum and animated scroll targets. Touch-up precedes release as in the reconstructed native dispatcher. Menu scripts support scoped do blocks and repeat-until loops with local condition scope. Pure regression tests added; Studio integration is not yet verified.
+Menu Redux now registers swipe components, supports native scroll bounds, touch capture, six-pixel click suppression, momentum and animated scroll targets. Touch-up precedes release as in the reconstructed native dispatcher. Menu scripts support scoped do blocks and repeat-until loops with local condition scope. Pure regression tests added; Studio integration is not yet verified. Animated sprite-sheet components now resolve numbered frames in native order, advance at configured FPS, support looping and stop at the final frame. Touch-only swipe sources can be enabled without a button action.
 
 ## Pass 19
 
