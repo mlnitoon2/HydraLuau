@@ -180,3 +180,30 @@ seek = EffectClock.seek(0.5, 1, 2)
 assert(EffectClock.sound(seek, 1, 1, 2, false))
 assert(not EffectClock.sound(seek, 1.1, 1, 2, false))
 print("Serialized animation IDs and sound seek semantics passed")
+
+-- A callback failure or a transition cycle must not permanently lock dispatch.
+local recovery = S.new()
+recovery:add("broken", {
+    enter = function()
+        error("intentional test failure")
+    end,
+})
+recovery:add("healthy", {})
+assert(not pcall(function()
+    recovery:change("broken")
+end))
+assert(not recovery.changing and recovery.pending == nil)
+recovery:change("healthy")
+assert(recovery.name == "healthy")
+recovery:add("cycle", {
+    enter = function()
+        recovery:change("cycle")
+    end,
+})
+assert(not pcall(function()
+    recovery:change("cycle")
+end))
+recovery:change("healthy")
+assert(recovery.name == "healthy")
+assert(res:raw("art.pvr", { x = 0, y = 0, w = 0.1, h = 1 }) == nil)
+print("Transition recovery and subpixel crop checks passed")

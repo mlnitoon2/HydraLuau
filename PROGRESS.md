@@ -1,3 +1,3 @@
-# Estimated Hydra implementation progress: 90%
+# Estimated Hydra implementation progress: 90% (97% target)
 
-Pass 17 adds serialized animation IDs, queue lookup, effect seeking and lifecycle fixes. Native blend modes, full affine rendering, actual media IDs and Studio parity still need verification. This is an implementation estimate, not a measured accuracy percentage.
+Pass 18 fixes nested sound-seek clocks, animation completion callback replacement, state transition recovery, and degenerate cropped cells. No new measured parity score is available. Native blend modes, affine rendering, media IDs and Studio validation remain outstanding.

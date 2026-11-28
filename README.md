@@ -49,6 +49,10 @@ Pooled particle sprites to reduce GUI allocation churn, active sound volume/mute
 
 Original Menu Redux template interpolation (including component:GetVar forms), preflight property evaluation, dynamic sprite registration, atlas-aware nine-slice rendering, component sizing/tint/rotation, and bounded numeric for loops. Original menu event execution remains a subset of Lua; native game functions require explicit bindings. Studio parity is still unverified.
 
+## Pass 18
+
+Nested composition seeks use the local effect clock, animation completion callbacks cannot overwrite a replacement playback, failed state transitions release the dispatcher, and subpixel crops that round to zero are rejected. Core regression coverage added. Studio audio/visual parity remains unverified.
+
 ## Pass 17
 
 Native zero-based composition IDs, indexed queueing, explicit sound-seek interval handling, clearing orphaned one-shots, uncropped layer size queries and zero-opacity sprite visibility. Original composition IDs require imported index metadata. Rendering and Studio parity remain unverified.
