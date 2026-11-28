@@ -1,3 +1,3 @@
-# Estimated Hydra port progress: 71%
+# Estimated Hydra port progress: 73%
 
-Implementation estimate, not Studio parity. Pass 12 adds transformed sprite and animation layer picking and axis-aligned clipping helpers. Alpha-mask picking, exact affine rendering and native mixing remain incomplete.
+Implementation estimate. Pass 12 adds transformed picking, axis-aligned clipping, menu root events and listeners, improved touch and animation priority, and resource alias resolution. Native pixel-alpha picking, shear, rotated clipping, audio mixing and runtime verification remain incomplete.
