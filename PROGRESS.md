@@ -1,3 +1,3 @@
-# Estimated Hydra port progress: 59%
+# Estimated Hydra port progress: 63%
 
-Implementation estimate, not Studio-verified parity. Pass 9 advances original Menu Redux message dispatch, compiled script performance, component coordinates and lifecycle. Renderer and legacy platform fidelity remain incomplete.
+Implementation estimate. Pass 10 advances particle simulation, voice lifecycle, animation effects and menu popup management. Native mixer parity, exact particle timing, and Studio verification remain incomplete.
