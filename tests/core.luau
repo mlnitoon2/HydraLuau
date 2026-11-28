@@ -139,14 +139,35 @@ v:Set(nil)
 assert(not v:IsSet())
 print("Variable presence and integer conversion tests passed")
 
-local layer={name="transform",order=0,keys={position={{1,0,2,4},{2,0,6,8}},scale={{0,1,50,100}},rotation={{0,1,30}},opacity={{0,1,60}}}}
-local pose=Pose.evaluate(layer,1.5)
-assert(pose.x==4 and pose.y==6 and pose.scaleX==50 and pose.rotation==30 and pose.opacity==60)
-assert(Pose.evaluate(layer,0).x==2)
-assert(Pose.evaluate(layer,0/0).x==0)
-assert(Pose.loopTime(5.5,2,0.25)==1.75)
-assert(res:raw("art.pvr",{x=7,y=0,w=2,h=1})==nil)
-assert(res:raw("art.pvr",{x=-1,y=0,w=1,h=1})==nil)
-local draws=Pose.draws({name="effects",layers={{name="marker",order=1,type=1,path="gfx/fx/particle_fire.png",keys={}},{name="nested",order=0,type=2,keys={}}}},nil,0)
-assert(#draws==0)
+local layer = {
+    name = "transform",
+    order = 0,
+    keys = {
+        position = { { 1, 0, 2, 4 }, { 2, 0, 6, 8 } },
+        scale = { { 0, 1, 50, 100 } },
+        rotation = { { 0, 1, 30 } },
+        opacity = { { 0, 1, 60 } },
+    },
+}
+local pose = Pose.evaluate(layer, 1.5)
+assert(
+    pose.x == 4 and pose.y == 6 and pose.scaleX == 50 and pose.rotation == 30 and pose.opacity == 60
+)
+assert(Pose.evaluate(layer, 0).x == 2)
+assert(Pose.evaluate(layer, 0 / 0).x == 0)
+assert(Pose.loopTime(5.5, 2, 0.25) == 1.75)
+assert(res:raw("art.pvr", { x = 7, y = 0, w = 2, h = 1 }) == nil)
+assert(res:raw("art.pvr", { x = -1, y = 0, w = 1, h = 1 }) == nil)
+local draws = Pose.draws(
+    {
+        name = "effects",
+        layers = {
+            { name = "marker", order = 1, type = 1, path = "gfx/fx/particle_fire.png", keys = {} },
+            { name = "nested", order = 0, type = 2, keys = {} },
+        },
+    },
+    nil,
+    0
+)
+assert(#draws == 0)
 print("Native transform properties, loop clock and raw crop checks passed")

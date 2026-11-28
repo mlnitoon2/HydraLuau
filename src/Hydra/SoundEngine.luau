@@ -25,7 +25,8 @@ function SoundEngine:play(path, loop, volume)
     sound.Looped = loop == true
     sound.Parent = SoundService
 
-    local voice = { sound = sound, volume = math.clamp(volume or 1, 0, 1), paused = false, started=false }
+    local voice =
+        { sound = sound, volume = math.clamp(volume or 1, 0, 1), paused = false, started = false }
     self.voices[sound] = voice
     updateVolume(self, voice)
 
@@ -39,7 +40,7 @@ function SoundEngine:play(path, loop, volume)
 
     if not self.globallyPaused then
         sound:Play()
-        voice.started=true
+        voice.started = true
     end
     return sound
 end
@@ -97,7 +98,12 @@ function SoundEngine:pause(sound, paused)
     if voice.paused or self.globallyPaused then
         sound:Pause()
     else
-        if voice.started then sound:Resume() else voice.started=true;sound:Play() end
+        if voice.started then
+            sound:Resume()
+        else
+            voice.started = true
+            sound:Play()
+        end
     end
 end
 
@@ -111,7 +117,12 @@ function SoundEngine:setPaused(paused)
         if self.globallyPaused or voice.paused then
             sound:Pause()
         elseif not sound.IsPlaying then
-            if voice.started then sound:Resume() else voice.started=true;sound:Play() end
+            if voice.started then
+                sound:Resume()
+            else
+                voice.started = true
+                sound:Play()
+            end
         end
     end
 end
