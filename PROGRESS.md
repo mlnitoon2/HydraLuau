@@ -1,3 +1,3 @@
-# Estimated Hydra port progress: 83%
+# Estimated Hydra port progress: 85%
 
-Implementation estimate, not runtime parity. Pass 15 adds native effect interval handling, particle paths and centered drawing, clipping utilities and more AEAnim API methods. Remaining limitations include native mixer, shear and Studio verification.
+Implementation estimate, not measured native parity. Pass 15 adds native effect interval handling, particle paths and centered drawing, atlas masks, pointer drag coordinates, variable presence and AEAnim API improvements. Native mixer, affine shear, exact rotated clipping and Studio execution remain unverified.

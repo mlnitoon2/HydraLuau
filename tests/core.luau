@@ -129,3 +129,12 @@ assert(
 assert(res:clipCell({ x = 0, y = 0, w = 4, h = 4 }, 5, 0, 1, 1) == nil)
 assert(#Pose.draws({ name = "empty", layers = {} }, nil, 0) == 0)
 print("Native effect interval and sprite clipping tests passed")
+
+local Variable=require("../src/Hydra/Variable")
+local v=Variable.new(nil)
+assert(not v:IsSet())
+v:SetInt(-2.9)
+assert(v:IsSet() and v:GetInt()==-2)
+v:Set(nil)
+assert(not v:IsSet())
+print("Variable presence and integer conversion tests passed")
