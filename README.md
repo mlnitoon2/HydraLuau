@@ -1,8 +1,8 @@
 # HydraLuau
 
-![Estimated port progress](https://img.shields.io/badge/Hydra_port-90%25-orange)
+![Estimated port progress](https://img.shields.io/badge/Hydra_port-94%25-orange)
 
-**Estimated Hydra port progress: 90%.** See [scope and calculation](PROGRESS.md). This is a provisional subsystem estimate, not a measured symbol or behavioral equivalence score.
+**Estimated Hydra port progress: 94%.** See [scope and calculation](PROGRESS.md). This is a provisional subsystem estimate, not a measured symbol or behavioral equivalence score.
 
 Roblox-native 2D compatibility layer based on HydraLegacy's reconstructed resource and animation formats. It is not a direct C++ engine port.
 
@@ -48,6 +48,10 @@ Pooled particle sprites to reduce GUI allocation churn, active sound volume/mute
 ## Pass 7
 
 Original Menu Redux template interpolation (including component:GetVar forms), preflight property evaluation, dynamic sprite registration, atlas-aware nine-slice rendering, component sizing/tint/rotation, and bounded numeric for loops. Original menu event execution remains a subset of Lua; native game functions require explicit bindings. Studio parity is still unverified.
+
+## Pass 20
+
+Menu Redux now registers swipe components, supports native scroll bounds, touch capture, six-pixel click suppression, momentum and animated scroll targets. Touch-up precedes release as in the reconstructed native dispatcher. Menu scripts support scoped do blocks and repeat-until loops with local condition scope. Pure regression tests added; Studio integration is not yet verified.
 
 ## Pass 19
 

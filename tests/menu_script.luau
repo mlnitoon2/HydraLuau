@@ -73,3 +73,20 @@ assert(
 )
 assert(scope.result == 10)
 print("While and block-local scope tests passed")
+
+local blocks = { result = 0 }
+assert(#MenuScript.run([=[
+local x = 5
+do
+    local x = 9
+    result = x
+end
+repeat
+    local previous = x
+    x = x - 1
+until previous == 2
+result = result + x
+]=], blocks) == 0)
+assert(blocks.result == 10)
+assert(#MenuScript.run("repeat\nlocal x = 1\nuntil false", {}) == 1)
+print("Native block and repeat-until scope tests passed")

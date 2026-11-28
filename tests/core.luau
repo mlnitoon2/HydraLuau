@@ -216,3 +216,20 @@ do
     assert(nativeRng:next() == expected)
 end
 print("ARM particle RNG sequence passed")
+
+local Swipe = require("../src/Hydra/Swipe")
+local swipe = Swipe.new({ direction = 0, momentum = 1 })
+swipe:setScrollSize(100)
+assert(swipe:start("finger", 100))
+swipe:drag("finger", 80)
+assert(swipe.offset == -20 and swipe.moved)
+swipe:tick(0.1)
+assert(swipe:finish("finger", false))
+swipe:tick(0.1)
+assert(swipe.offset == -40)
+swipe:setScrollOffset(-200)
+assert(swipe.offset == -100 and swipe.velocity == 0)
+swipe.properties.scrollTarget = 0
+swipe:tick(0.1)
+assert(swipe.offset == 0 and swipe.properties.scrollTarget == nil)
+print("Native swipe drag, bounds, momentum and target passed")
