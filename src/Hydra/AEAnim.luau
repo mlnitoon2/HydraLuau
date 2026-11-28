@@ -175,8 +175,9 @@ function AEAnim:updateEffects(effects, dt)
         seen[key] = true
         local state = self.effects[key] or {}
         self.effects[key] = state
-        local startTime,endTime=l.start or 0,l.endTime or -1
-        local active=EffectClock.particle(e.time,startTime,endTime,self.visible and e.opacity>0)
+        local startTime, endTime = l.start or 0, l.endTime or -1
+        local active =
+            EffectClock.particle(e.time, startTime, endTime, self.visible and e.opacity > 0)
         if state.lastTime and e.time < state.lastTime then
             state.active = false
             state.fired = false
@@ -186,7 +187,9 @@ function AEAnim:updateEffects(effects, dt)
         end
         state.lastTime = e.time
         if l.type == 4 then
-            if EffectClock.sound(state,e.time,startTime,endTime,self.muted or not self.visible) then
+            if
+                EffectClock.sound(state, e.time, startTime, endTime, self.muted or not self.visible)
+            then
                 state.voice = self.sound:play(l.path)
             end
         else
@@ -317,26 +320,31 @@ function AEAnim:setAnimation(name)
     local comp = assert(self.group and self.group[name], "Unknown composition: " .. tostring(name))
     self:clearEffects()
     self.comp = comp
-    if self.clearValues then table.clear(self.text);table.clear(self.remaps) end
+    if self.clearValues then
+        table.clear(self.text)
+        table.clear(self.remaps)
+    end
     self:seek(0)
 end
 
 function AEAnim:setClearValues(enabled)
-    self.clearValues=enabled==true
+    self.clearValues = enabled == true
 end
 
 function AEAnim:GetPriorityRange()
-    local low,high=math.huge,-math.huge
-    for _,layer in self.comp.layers or {} do
-        low=math.min(low,layer.order)
-        high=math.max(high,layer.order)
+    local low, high = math.huge, -math.huge
+    for _, layer in self.comp.layers or {} do
+        low = math.min(low, layer.order)
+        high = math.max(high, layer.order)
     end
-    if low==math.huge then return 0,0 end
-    return low,high
+    if low == math.huge then
+        return 0, 0
+    end
+    return low, high
 end
 
 function AEAnim:centered()
-    return self.comp.flag==true or self.comp.flag==1
+    return self.comp.flag == true or self.comp.flag == 1
 end
 
 function AEAnim:hasAnimation(name)
