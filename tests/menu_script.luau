@@ -94,8 +94,14 @@ assert(blocks.result == 10)
 assert(#MenuScript.run("repeat\nlocal x = 1\nuntil false", {}) == 1)
 print("Native block and repeat-until scope tests passed")
 
-local values = { sum = 0, capture = function(v) assert(v == "native") end }
-local unsupported = MenuScript.run([=[
+local values = {
+    sum = 0,
+    capture = function(v)
+        assert(v == "native")
+    end,
+}
+local unsupported = MenuScript.run(
+    [=[
 local items = { 2, 3, 5; named = 7 }
 for i, value in ipairs(items) do
     sum = sum + value
@@ -104,7 +110,9 @@ for key, value in pairs({ a = 4, b = 6 }) do
     sum = sum + value
 end
 capture "native"
-]=], values)
+]=],
+    values
+)
 assert(#unsupported == 0, table.concat(unsupported, ", "))
 assert(values.sum == 20)
 print("Table constructors, generic iteration and string-call syntax passed")
