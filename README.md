@@ -49,6 +49,10 @@ Pooled particle sprites to reduce GUI allocation churn, active sound volume/mute
 
 Original Menu Redux template interpolation (including component:GetVar forms), preflight property evaluation, dynamic sprite registration, atlas-aware nine-slice rendering, component sizing/tint/rotation, and bounded numeric for loops. Original menu event execution remains a subset of Lua; native game functions require explicit bindings. Studio parity is still unverified.
 
+## Pass 19
+
+Ported the reconstructed ARM particle RNG, including signed arithmetic shifts and 32-bit wraparound, and added deterministic sequence checks. Particle systems now accept the native random-source, scale, pickability, tint, mask and auto-delete flag APIs; actual auto-delete ownership remains with callers. Default particle capacity matches HydraLegacy. Native stored path mode 3 is supported. Sound playback accepts initial pitch and pauseAll; native stereo pan and sample mixing remain unsupported by Roblox Sound.
+
 ## Pass 18
 
 Nested composition seeks use the local effect clock, animation completion callbacks cannot overwrite a replacement playback, failed state transitions release the dispatcher, and subpixel crops that round to zero are rejected. Core regression coverage added. Studio audio/visual parity remains unverified.
