@@ -52,8 +52,9 @@ local env = { result = 0 }
 assert(#MenuScript.run("result = saved + 1", env, globals) == 0 and env.result == 10)
 print("Persistent menu global and local scope tests passed")
 
-local loop={sum=0,outer=10}
-assert(#MenuScript.run([=[
+local loop = { sum = 0, outer = 10 }
+assert(#MenuScript.run(
+    [=[
 local i=0
 while i<5 do
     local outer=i
@@ -61,9 +62,14 @@ while i<5 do
     i=i+1
 end
 sum=sum+outer
-]=],loop)==0)
-assert(loop.sum==20)
-local scope={result=0}
-assert(#MenuScript.run("local x=3\nif true then\nlocal x=7\nresult=x\nend\nresult=result+x",scope)==0)
-assert(scope.result==10)
+]=],
+    loop
+) == 0)
+assert(loop.sum == 20)
+local scope = { result = 0 }
+assert(
+    #MenuScript.run("local x=3\nif true then\nlocal x=7\nresult=x\nend\nresult=result+x", scope)
+        == 0
+)
+assert(scope.result == 10)
 print("While and block-local scope tests passed")

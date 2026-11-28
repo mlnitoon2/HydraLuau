@@ -122,11 +122,11 @@ local function parse(lines)
                 index += 1
                 table.insert(nodes, { kind = "if", branches = branches })
             elseif line:match("^while%s+.+%s+do$") then
-                local test=line:match("^while%s+(.+)%s+do$")
-                local body=parseBlock()
-                assert(lines[index]=="end","Unclosed while")
-                index+=1
-                table.insert(nodes,{kind="while",condition=test,body=body})
+                local test = line:match("^while%s+(.+)%s+do$")
+                local body = parseBlock()
+                assert(lines[index] == "end", "Unclosed while")
+                index += 1
+                table.insert(nodes, { kind = "while", condition = test, body = body })
             elseif variable then
                 local first, last, step = bounds:match("^(.-),%s*(.-),%s*(.+)$")
                 if not first then
@@ -200,11 +200,13 @@ function MenuScript.run(source, environment, globals)
             return globals and globals[name]
         end,
     })
-    local blockStack={}
+    local blockStack = {}
     local function assign(name, value, isLocal)
         if isLocal then
-            local block=blockStack[#blockStack]
-            if block and block[name]==nil then block[name]={declared[name],locals[name]} end
+            local block = blockStack[#blockStack]
+            if block and block[name] == nil then
+                block[name] = { declared[name], locals[name] }
+            end
             declared[name] = true
         end
         if declared[name] then
@@ -228,11 +230,13 @@ function MenuScript.run(source, environment, globals)
 
     local execute
     local function scoped(nodes)
-        local saved={}
-        table.insert(blockStack,saved)
-        local result=execute(nodes)
+        local saved = {}
+        table.insert(blockStack, saved)
+        local result = execute(nodes)
         table.remove(blockStack)
-        for name,old in saved do declared[name],locals[name]=old[1],old[2] end
+        for name, old in saved do
+            declared[name], locals[name] = old[1], old[2]
+        end
         return result
     end
     execute = function(nodes)
@@ -250,14 +254,18 @@ function MenuScript.run(source, environment, globals)
                         break
                     end
                 end
-            elseif node.kind=="while" then
-                local iterations=0
+            elseif node.kind == "while" then
+                local iterations = 0
                 while evaluate(node.condition) do
-                    iterations+=1
-                    assert(iterations<=MAX_LOOP_ITERATIONS,"Menu loop limit")
-                    local control=scoped(node.body)
-                    if control=="return" then return control end
-                    if control=="break" then break end
+                    iterations += 1
+                    assert(iterations <= MAX_LOOP_ITERATIONS, "Menu loop limit")
+                    local control = scoped(node.body)
+                    if control == "return" then
+                        return control
+                    end
+                    if control == "break" then
+                        break
+                    end
                 end
             elseif node.kind == "for" then
                 local first, last, step =

@@ -309,14 +309,18 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
         end
         local listeners = {}
         function elementObject:SetupGenericListener(bus, message, event)
-            if bus == self then bus=context.bus end
+            if bus == self then
+                bus = context.bus
+            end
             if bus and bus.listen then
                 local listenerKey = message .. ":" .. event
                 if listeners[listenerKey] then
                     return
                 end
                 local sub = bus:listen(message, function(msg)
-                    if type(msg)=="table" and msg.receiver and msg.receiver~=self then return end
+                    if type(msg) == "table" and msg.receiver and msg.receiver ~= self then
+                        return
+                    end
                     context:dispatch(key, event, nil, msg)
                 end)
                 listeners[listenerKey] = sub
@@ -799,7 +803,9 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
     end
     local rootListeners = {}
     function rootObject:SetupGenericListener(bus, message, event)
-        if bus==self then bus=context.bus end
+        if bus == self then
+            bus = context.bus
+        end
         if not bus or not bus.listen then
             return
         end
@@ -808,7 +814,9 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
             return
         end
         local sub = bus:listen(message, function(msg)
-            if type(msg)=="table" and msg.receiver and msg.receiver~=self then return end
+            if type(msg) == "table" and msg.receiver and msg.receiver ~= self then
+                return
+            end
             context:dispatch("", event, nil, msg)
         end)
         rootListeners[listenerKey] = sub
@@ -1006,7 +1014,9 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
                 sqrt = math.sqrt,
                 pi = math.pi,
                 fmod = math.fmod,
-                pow = function(x,y) return x^y end,
+                pow = function(x, y)
+                    return x ^ y
+                end,
                 mod = math.fmod,
             },
             tonumber = tonumber,
@@ -1035,11 +1045,13 @@ function MenuRedux.mount(root, resources, definition, actions, width, height)
             entry.source = substitute(e.text or "", entry.variables or {})
         end
         local unsupported = MenuScript.run(entry.source, env, scriptGlobals)
-        local eventKey=entry.key .. ":" .. e.attrs.name
+        local eventKey = entry.key .. ":" .. e.attrs.name
         if #unsupported > 0 then
             context.unsupported = context.unsupported or {}
             context.unsupported[eventKey] = unsupported
-        elseif context.unsupported then context.unsupported[eventKey]=nil end
+        elseif context.unsupported then
+            context.unsupported[eventKey] = nil
+        end
     end
     local depth = 0
     function context:dispatch(elementPath, event, component, ...)
