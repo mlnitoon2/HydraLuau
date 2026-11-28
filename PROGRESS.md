@@ -1,3 +1,3 @@
-# Estimated Hydra implementation progress: 97%
+# Estimated Hydra implementation progress: 98%
 
-Pass 21 adds native bar and slider components, clipChildren handling, and a testable PCM reference mixer. Subjective implementation estimate, not proof of runtime equivalence. Remaining gaps: actual PCM output, exact affine shear/blends, full Lua language compatibility, Studio validation and media installation.
+Pass 22 adds original menu syntax and size APIs, plus WAV decoding. Subjective source implementation estimate, not measured runtime parity. Exact native affine rendering/blend modes, actual PCM output and full script semantics remain platform/runtime limitations. Studio and installed media still require validation.
