@@ -1,3 +1,3 @@
-# Estimated Hydra port progress: 77%
+# Estimated Hydra port progress: 79%
 
-Implementation estimate, not Studio-verified. Pass 13 adds optional pixel-alpha picking and persistent menu script globals/local declarations. Full native scripting, clipping, audio mixing, and runtime parity remain outstanding.
+Implementation estimate. Pass 14 adds bounded while loops, scoped menu variables and native receiver routing. Pixel masks still require resource installation, and exact rendering and Studio execution remain incomplete.

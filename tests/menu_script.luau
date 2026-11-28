@@ -27,7 +27,7 @@ local unsupported = MenuScript.run(
 )
 assert(#unsupported == 0, table.concat(unsupported, ", "))
 assert(env.sum == 21)
-local skipped = MenuScript.run("while true do\nsum = 999\nend", env)
+local skipped = MenuScript.run("while true do\nlocal unused = 999\nend", env)
 assert(#skipped == 1 and env.sum == 21)
 local bounded = MenuScript.run("for i = 1, 10000 do\nsum = 0\nend", env)
 assert(#bounded > 0 and env.sum == 21)
@@ -51,3 +51,19 @@ assert(globals.saved == 9 and globals.temporary == nil)
 local env = { result = 0 }
 assert(#MenuScript.run("result = saved + 1", env, globals) == 0 and env.result == 10)
 print("Persistent menu global and local scope tests passed")
+
+local loop={sum=0,outer=10}
+assert(#MenuScript.run([=[
+local i=0
+while i<5 do
+    local outer=i
+    sum=sum+outer
+    i=i+1
+end
+sum=sum+outer
+]=],loop)==0)
+assert(loop.sum==20)
+local scope={result=0}
+assert(#MenuScript.run("local x=3\nif true then\nlocal x=7\nresult=x\nend\nresult=result+x",scope)==0)
+assert(scope.result==10)
+print("While and block-local scope tests passed")
