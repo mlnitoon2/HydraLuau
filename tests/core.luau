@@ -101,3 +101,13 @@ assert(res:raw("art").h == 8)
 assert(res:image("art.pvr") == "rbxassetid://123")
 assert(res:menu("test").tag == "menu")
 print("Resource name resolution tests passed")
+
+local alpha={width=10,height=2,rows={"8103","0000"}}
+assert(Picking.alphaAt(alpha,0,0))
+assert(Picking.alphaAt(alpha,7,0))
+assert(Picking.alphaAt(alpha,9,0))
+assert(not Picking.alphaAt(alpha,1,0))
+assert(not Picking.alphaAt(alpha,0,1))
+assert(not Picking.alphaAt(alpha,10,0))
+assert(Picking.alphaAt(nil,100,100))
+print("Pixel alpha mask tests passed")

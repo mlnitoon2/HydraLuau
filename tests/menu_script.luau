@@ -44,3 +44,10 @@ assert(#MenuScript.run("value = value + 1", second) == 0 and second.value == 11)
 
 local multipleEnvs = { value = 6 }
 assert(#MenuScript.run("value = value + 1", multipleEnvs) == 0 and multipleEnvs.value == 7)
+
+local globals={}
+assert(#MenuScript.run("local temporary\n temporary = 9\n saved = temporary",{},globals)==0)
+assert(globals.saved==9 and globals.temporary==nil)
+local env={result=0}
+assert(#MenuScript.run("result = saved + 1",env,globals)==0 and env.result==10)
+print("Persistent menu global and local scope tests passed")

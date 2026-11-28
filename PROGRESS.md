@@ -1,3 +1,3 @@
-# Estimated Hydra port progress: 73%
+# Estimated Hydra port progress: 77%
 
-Implementation estimate. Pass 12 adds transformed picking, axis-aligned clipping, menu root events and listeners, improved touch and animation priority, and resource alias resolution. Native pixel-alpha picking, shear, rotated clipping, audio mixing and runtime verification remain incomplete.
+Implementation estimate, not Studio-verified. Pass 13 adds optional pixel-alpha picking and persistent menu script globals/local declarations. Full native scripting, clipping, audio mixing, and runtime parity remain outstanding.
