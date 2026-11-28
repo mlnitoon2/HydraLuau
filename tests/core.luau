@@ -50,14 +50,21 @@ s:change("a")
 assert(s.name == "b")
 
 local Pose = require("../src/Hydra/CompositionPose")
-local comp = {layers={
-    {name="child", order=4, parentIndex=9, keys={position={{0,0,3,4}}}},
-    {name="parent", order=9, keys={position={{0,0,10,20}}, opacity={{0,0,50}}}},
-}}
-local poses = Pose.resolve(comp,0,{2,0,0,2,5,6},80)
-assert(poses[1].valid and poses[1].matrix[5]==31 and poses[1].matrix[6]==54)
-assert(poses[1].opacity==40)
-comp = {layers={{name="a",order=1,parentIndex=2,keys={}},{name="b",order=2,parentIndex=1,keys={}}}}
-poses=Pose.resolve(comp,0)
+local comp = {
+    layers = {
+        { name = "child", order = 4, parentIndex = 9, keys = { position = { { 0, 0, 3, 4 } } } },
+        { name = "parent", order = 9, keys = { position = { { 0, 0, 10, 20 } }, opacity = {
+            { 0, 0, 50 },
+        } } },
+    },
+}
+local poses = Pose.resolve(comp, 0, { 2, 0, 0, 2, 5, 6 }, 80)
+assert(poses[1].valid and poses[1].matrix[5] == 31 and poses[1].matrix[6] == 54)
+assert(poses[1].opacity == 40)
+comp = { layers = {
+    { name = "a", order = 1, parentIndex = 2, keys = {} },
+    { name = "b", order = 2, parentIndex = 1, keys = {} },
+} }
+poses = Pose.resolve(comp, 0)
 assert(not poses[1].valid and not poses[2].valid)
 print("Animation hierarchy tests passed")
