@@ -1,3 +1,3 @@
-# Estimated Hydra port progress: 88%
+# Estimated Hydra implementation progress: 90%
 
-Implementation estimate, not verified native parity. Pass 16 adds recovered animation layer properties, loop clock and crop validation, plus audio start/resume handling. Roblox renderer/mixer limits and Studio integration remain outstanding.
+Pass 17 adds serialized animation IDs, queue lookup, effect seeking and lifecycle fixes. Native blend modes, full affine rendering, actual media IDs and Studio parity still need verification. This is an implementation estimate, not a measured accuracy percentage.

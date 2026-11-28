@@ -171,3 +171,16 @@ local draws = Pose.draws(
 )
 assert(#draws == 0)
 print("Native transform properties, loop clock and raw crop checks passed")
+
+local indexed={first={name="first",index=2}, last={name="last",index=0}}
+assert(Pose.findComposition(indexed,0)==indexed.last)
+assert(Pose.findComposition(indexed,2)==indexed.first)
+assert(Pose.findComposition(indexed,"first")==indexed.first)
+assert(Pose.findComposition(indexed,1)==nil)
+assert(Pose.findComposition(indexed,-1)==nil)
+local seek=EffectClock.seek(1.5,1,2)
+assert(not EffectClock.sound(seek,1.6,1,2,false))
+seek=EffectClock.seek(0.5,1,2)
+assert(EffectClock.sound(seek,1,1,2,false))
+assert(not EffectClock.sound(seek,1.1,1,2,false))
+print("Serialized animation IDs and sound seek semantics passed")
