@@ -210,7 +210,9 @@ print("Transition recovery and subpixel crop checks passed")
 
 local ParticleRNG = require("../src/Hydra/ParticleRNG")
 local nativeRng = ParticleRNG.new(5489)
-for _, expected in { 3632069920, 2409321902, 495570916, 3831249409, 304629479, 468433745, 90695438, 3398058373 } do
+for _, expected in
+    { 3632069920, 2409321902, 495570916, 3831249409, 304629479, 468433745, 90695438, 3398058373 }
+do
     assert(nativeRng:next() == expected)
 end
 print("ARM particle RNG sequence passed")
